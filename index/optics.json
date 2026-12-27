@@ -1,0 +1,2536 @@
+{
+  "setups": {
+    "01_Z400": {
+      "label": "400 mm 小孔点源",
+      "description": "手机手电筒加小孔，距传感器约 400 mm，曝光码 80。只取标定前有效批次 5 帧和标定后 5 帧。10 张点源共同生成候选核，未推广到其他距离。"
+    },
+    "02_Cross60": {
+      "label": "400 mm 横移点源",
+      "description": "圆形支架上固定双面胶扩散片，手电筒与小孔整体横移，曝光码 60。P0 和 P1 各取前五张，统一扣前后三帧的合并均值。Q 只做测试。回位复现未通过，不能据此假定全视场有效。"
+    },
+    "03_Tablet": {
+      "label": "平板 L 与测试靶",
+      "description": "断电重启后与后续平板测试。历史重建使用 02_Cross60 的 h1 与 h0。受控实验的 B1–B5 是亮屏显示黑图，不是传感器暗场。旧 PSF 的距离不能当作平板物距。"
+    },
+    "04_A2_unmatched": {
+      "label": "新版 8 单帧",
+      "description": "重连后验证采集通路，曝光码 60。未采同场背景，未做重建，无可确认的 PSF。单列以免与 第 06 组的数字 8 混用。"
+    },
+    "05_E27": {
+      "label": "27 点 E 回放",
+      "description": "曝光码 60。实际回放采用 第 02 组 h0、h1 两套旧核和 6 帧旧背景。后续新点源的点号相同，不能据此认定逐点匹配。曾意外熄屏，确切时间未知。P20–P27 仅供低信号诊断。"
+    },
+    "06_PSF27": {
+      "label": "新点源 27 点与数字 8",
+      "description": "曝光码 60。每个点位单独扣同编号的黑屏。数字 8 借用第 83 帧黑屏，三平面法用 P09、P10、P27，另有全 27 核字典。核按带符号 DN 保存，三平面法使用时各除以代数和。"
+    },
+    "07_P14": {
+      "label": "P14 手机闪光灯",
+      "description": "P14 手机闪光灯，曝光码 60 标定。三帧点源和三帧背景分别以 float32 求均值再相减。E 曝光梯度各有一张同档平板黑屏，码 60 的黑屏最后采集。"
+    },
+    "08_House": {
+      "label": "房形单帧（推定）",
+      "description": "曝光码 45。历史重建借用先前的 P14 核。未复核光路，保留环境光，未配背景。不能拿先前同曝光 E 的黑屏代替。"
+    },
+    "09_Rect45": {
+      "label": "扩散片前矩形光阑",
+      "description": "曝光码 45。历史实验明确未扣背景，点源 G1 直接除以代数和，作临时核。与后来的 v4 分开。"
+    },
+    "10_RectV4": {
+      "label": "矩形光阑 v4",
+      "description": "矩形光阑第 4 次改尺寸，曝光码 60。平板 E 物距约 160 mm，采集后补拍专用黑屏。另有三帧遮挡背景仅供标定。"
+    },
+    "11_V3": {
+      "label": "第三版编码元件",
+      "description": "码 20 的三帧点源、三帧遮挡背景，全程 float64。v3、v3b、v3c 图案各用两帧均值减去本组两帧背景均值。v3b 和 v3c 跨曝光用核。"
+    },
+    "12_V3d_shift": {
+      "label": "v3d 位置调整后",
+      "description": "采集前调过位置。曝光码 80，图案与背景各两帧。历史计算沿用 11_V3 的码 20 核，光路匹配未验证。"
+    }
+  },
+  "backgrounds": {
+    "Z10": {
+      "label": "前后各 5 帧，剔除无效前批",
+      "exposure": 80,
+      "files": [
+        "data/01_Z400/background/psf/Z_before_e080_f019.raw",
+        "data/01_Z400/background/psf/Z_before_e080_f020.raw",
+        "data/01_Z400/background/psf/Z_before_e080_f021.raw",
+        "data/01_Z400/background/psf/Z_before_e080_f022.raw",
+        "data/01_Z400/background/psf/Z_before_e080_f023.raw",
+        "data/01_Z400/background/psf/Z_after_e080_f034.raw",
+        "data/01_Z400/background/psf/Z_after_e080_f035.raw",
+        "data/01_Z400/background/psf/Z_after_e080_f036.raw",
+        "data/01_Z400/background/psf/Z_after_e080_f037.raw",
+        "data/01_Z400/background/psf/Z_after_e080_f038.raw"
+      ]
+    },
+    "Cross6": {
+      "label": "横移前后各 3 帧",
+      "exposure": 60,
+      "files": [
+        "data/02_Cross60/background/psf/Cross_before_e060_f010.raw",
+        "data/02_Cross60/background/psf/Cross_before_e060_f011.raw",
+        "data/02_Cross60/background/psf/Cross_before_e060_f012.raw",
+        "data/02_Cross60/background/psf/Cross_after_e060_f047.raw",
+        "data/02_Cross60/background/psf/Cross_after_e060_f048.raw",
+        "data/02_Cross60/background/psf/Cross_after_e060_f049.raw"
+      ]
+    },
+    "Tablet5": {
+      "label": "平板亮屏显示黑图，B1–B5",
+      "exposure": 60,
+      "files": [
+        "data/03_Tablet/background/scene/Tablet_B1_e060_f003.raw",
+        "data/03_Tablet/background/scene/Tablet_B2_e060_f005.raw",
+        "data/03_Tablet/background/scene/Tablet_B3_e060_f007.raw",
+        "data/03_Tablet/background/scene/Tablet_B4_e060_f009.raw",
+        "data/03_Tablet/background/scene/Tablet_B5_e060_f011.raw"
+      ]
+    },
+    "TabletB3": {
+      "label": "L3 紧随的 B3 黑屏",
+      "exposure": 60,
+      "files": [
+        "data/03_Tablet/background/scene/Tablet_B3_e060_f007.raw"
+      ]
+    },
+    "Black_P01": {
+      "label": "P01 同点位黑屏",
+      "exposure": 60,
+      "files": [
+        "data/06_PSF27/background/psf/Black_P01_e060_f057.raw"
+      ]
+    },
+    "Black_P02": {
+      "label": "P02 同点位黑屏",
+      "exposure": 60,
+      "files": [
+        "data/06_PSF27/background/psf/Black_P02_e060_f058.raw"
+      ]
+    },
+    "Black_P03": {
+      "label": "P03 同点位黑屏",
+      "exposure": 60,
+      "files": [
+        "data/06_PSF27/background/psf/Black_P03_e060_f059.raw"
+      ]
+    },
+    "Black_P04": {
+      "label": "P04 同点位黑屏",
+      "exposure": 60,
+      "files": [
+        "data/06_PSF27/background/psf/Black_P04_e060_f060.raw"
+      ]
+    },
+    "Black_P05": {
+      "label": "P05 同点位黑屏",
+      "exposure": 60,
+      "files": [
+        "data/06_PSF27/background/psf/Black_P05_e060_f061.raw"
+      ]
+    },
+    "Black_P06": {
+      "label": "P06 同点位黑屏",
+      "exposure": 60,
+      "files": [
+        "data/06_PSF27/background/psf/Black_P06_e060_f062.raw"
+      ]
+    },
+    "Black_P07": {
+      "label": "P07 同点位黑屏",
+      "exposure": 60,
+      "files": [
+        "data/06_PSF27/background/psf/Black_P07_e060_f063.raw"
+      ]
+    },
+    "Black_P08": {
+      "label": "P08 同点位黑屏",
+      "exposure": 60,
+      "files": [
+        "data/06_PSF27/background/psf/Black_P08_e060_f064.raw"
+      ]
+    },
+    "Black_P09": {
+      "label": "P09 同点位黑屏",
+      "exposure": 60,
+      "files": [
+        "data/06_PSF27/background/psf/Black_P09_e060_f065.raw"
+      ]
+    },
+    "Black_P10": {
+      "label": "P10 同点位黑屏",
+      "exposure": 60,
+      "files": [
+        "data/06_PSF27/background/psf/Black_P10_e060_f066.raw"
+      ]
+    },
+    "Black_P11": {
+      "label": "P11 同点位黑屏",
+      "exposure": 60,
+      "files": [
+        "data/06_PSF27/background/psf/Black_P11_e060_f067.raw"
+      ]
+    },
+    "Black_P12": {
+      "label": "P12 同点位黑屏",
+      "exposure": 60,
+      "files": [
+        "data/06_PSF27/background/psf/Black_P12_e060_f068.raw"
+      ]
+    },
+    "Black_P13": {
+      "label": "P13 同点位黑屏",
+      "exposure": 60,
+      "files": [
+        "data/06_PSF27/background/psf/Black_P13_e060_f069.raw"
+      ]
+    },
+    "Black_P14": {
+      "label": "P14 同点位黑屏",
+      "exposure": 60,
+      "files": [
+        "data/06_PSF27/background/psf/Black_P14_e060_f070.raw"
+      ]
+    },
+    "Black_P15": {
+      "label": "P15 同点位黑屏",
+      "exposure": 60,
+      "files": [
+        "data/06_PSF27/background/psf/Black_P15_e060_f071.raw"
+      ]
+    },
+    "Black_P16": {
+      "label": "P16 同点位黑屏",
+      "exposure": 60,
+      "files": [
+        "data/06_PSF27/background/psf/Black_P16_e060_f072.raw"
+      ]
+    },
+    "Black_P17": {
+      "label": "P17 同点位黑屏",
+      "exposure": 60,
+      "files": [
+        "data/06_PSF27/background/psf/Black_P17_e060_f073.raw"
+      ]
+    },
+    "Black_P18": {
+      "label": "P18 同点位黑屏",
+      "exposure": 60,
+      "files": [
+        "data/06_PSF27/background/psf/Black_P18_e060_f074.raw"
+      ]
+    },
+    "Black_P19": {
+      "label": "P19 同点位黑屏",
+      "exposure": 60,
+      "files": [
+        "data/06_PSF27/background/psf/Black_P19_e060_f075.raw"
+      ]
+    },
+    "Black_P20": {
+      "label": "P20 同点位黑屏",
+      "exposure": 60,
+      "files": [
+        "data/06_PSF27/background/psf/Black_P20_e060_f076.raw"
+      ]
+    },
+    "Black_P21": {
+      "label": "P21 同点位黑屏",
+      "exposure": 60,
+      "files": [
+        "data/06_PSF27/background/psf/Black_P21_e060_f077.raw"
+      ]
+    },
+    "Black_P22": {
+      "label": "P22 同点位黑屏",
+      "exposure": 60,
+      "files": [
+        "data/06_PSF27/background/psf/Black_P22_e060_f078.raw"
+      ]
+    },
+    "Black_P23": {
+      "label": "P23 同点位黑屏",
+      "exposure": 60,
+      "files": [
+        "data/06_PSF27/background/psf/Black_P23_e060_f079.raw"
+      ]
+    },
+    "Black_P24": {
+      "label": "P24 同点位黑屏",
+      "exposure": 60,
+      "files": [
+        "data/06_PSF27/background/psf/Black_P24_e060_f080.raw"
+      ]
+    },
+    "Black_P25": {
+      "label": "P25 同点位黑屏",
+      "exposure": 60,
+      "files": [
+        "data/06_PSF27/background/psf/Black_P25_e060_f081.raw"
+      ]
+    },
+    "Black_P26": {
+      "label": "P26 同点位黑屏",
+      "exposure": 60,
+      "files": [
+        "data/06_PSF27/background/psf/Black_P26_e060_f082.raw"
+      ]
+    },
+    "Black_P27": {
+      "label": "P27 同点位黑屏",
+      "exposure": 60,
+      "files": [
+        "data/06_PSF27/background/psf/Black_P27_e060_f083.raw"
+      ]
+    },
+    "Flash3": {
+      "label": "P14 标定背景 B01–B03",
+      "exposure": 60,
+      "files": [
+        "data/07_P14/background/psf/Flash3_e060_f014.raw",
+        "data/07_P14/background/psf/Flash3_e060_f015.raw",
+        "data/07_P14/background/psf/Flash3_e060_f016.raw"
+      ]
+    },
+    "E030": {
+      "label": "P14 平板 E 码 30 黑屏",
+      "exposure": 30,
+      "files": [
+        "data/07_P14/background/scene/E030_e030_f024.raw"
+      ]
+    },
+    "E040": {
+      "label": "P14 平板 E 码 40 黑屏",
+      "exposure": 40,
+      "files": [
+        "data/07_P14/background/scene/E040_e040_f025.raw"
+      ]
+    },
+    "E045": {
+      "label": "P14 平板 E 码 45 黑屏",
+      "exposure": 45,
+      "files": [
+        "data/07_P14/background/scene/E045_e045_f026.raw"
+      ]
+    },
+    "E060": {
+      "label": "P14 平板 E 码 60 黑屏",
+      "exposure": 60,
+      "files": [
+        "data/07_P14/background/scene/E060_e060_f029.raw"
+      ]
+    },
+    "E090": {
+      "label": "P14 平板 E 码 90 黑屏",
+      "exposure": 90,
+      "files": [
+        "data/07_P14/background/scene/E090_e090_f027.raw"
+      ]
+    },
+    "E120": {
+      "label": "P14 平板 E 码 120 黑屏",
+      "exposure": 120,
+      "files": [
+        "data/07_P14/background/scene/E120_e120_f028.raw"
+      ]
+    },
+    "V4cal": {
+      "label": "v4 遮挡标定背景",
+      "exposure": 60,
+      "files": [
+        "data/10_RectV4/background/psf/V4cal_e060_f010.raw",
+        "data/10_RectV4/background/psf/V4cal_e060_f011.raw",
+        "data/10_RectV4/background/psf/V4cal_e060_f012.raw"
+      ]
+    },
+    "V4E": {
+      "label": "约 160 mm 平板 E 黑屏",
+      "exposure": 60,
+      "files": [
+        "data/10_RectV4/background/scene/V4E_e060_f014.raw"
+      ]
+    },
+    "V3cal": {
+      "label": "v3 遮挡标定背景",
+      "exposure": 20,
+      "files": [
+        "data/11_V3/background/psf/V3cal_e020_f658.raw",
+        "data/11_V3/background/psf/V3cal_e020_f659.raw",
+        "data/11_V3/background/psf/V3cal_e020_f660.raw"
+      ]
+    },
+    "V3_scene": {
+      "label": "V3 图案专用背景",
+      "exposure": 20,
+      "files": [
+        "data/11_V3/background/scene/V3_scene_e020_f663.raw",
+        "data/11_V3/background/scene/V3_scene_e020_f664.raw"
+      ]
+    },
+    "V3b_scene": {
+      "label": "V3b 图案专用背景",
+      "exposure": 10,
+      "files": [
+        "data/11_V3/background/scene/V3b_scene_e010_f005.raw",
+        "data/11_V3/background/scene/V3b_scene_e010_f006.raw"
+      ]
+    },
+    "V3c_scene": {
+      "label": "V3c 图案专用背景",
+      "exposure": 60,
+      "files": [
+        "data/11_V3/background/scene/V3c_scene_e060_f015.raw",
+        "data/11_V3/background/scene/V3c_scene_e060_f016.raw"
+      ]
+    },
+    "V3d_scene": {
+      "label": "V3d 图案专用背景",
+      "exposure": 80,
+      "files": [
+        "data/12_V3d_shift/background/scene/V3d_scene_e080_f274.raw",
+        "data/12_V3d_shift/background/scene/V3d_scene_e080_f275.raw"
+      ]
+    }
+  },
+  "psfs": {
+    "Z400": {
+      "setup": "01_Z400",
+      "file": "data/01_Z400/psf/Z400_G1_signed.npy",
+      "sha256": "63460bd51f9d88e8701368dbade34047c098ec4774768a99f9d1e8d33c121acf",
+      "exposure": 80,
+      "points": [
+        "data/01_Z400/calibration/Z400_e080_f024.raw",
+        "data/01_Z400/calibration/Z400_e080_f025.raw",
+        "data/01_Z400/calibration/Z400_e080_f026.raw",
+        "data/01_Z400/calibration/Z400_e080_f027.raw",
+        "data/01_Z400/calibration/Z400_e080_f028.raw",
+        "data/01_Z400/point/001_z400_e080.raw",
+        "data/01_Z400/calibration/Z400_e080_f030.raw",
+        "data/01_Z400/calibration/Z400_e080_f031.raw",
+        "data/01_Z400/calibration/Z400_e080_f032.raw",
+        "data/01_Z400/calibration/Z400_e080_f033.raw"
+      ],
+      "background": "Z10",
+      "mode": "signed",
+      "mean_bits": 64,
+      "origin": "psf_batch_v1 / psf_G1_signed_dn.npy"
+    },
+    "h0": {
+      "setup": "02_Cross60",
+      "file": "data/02_Cross60/psf/h0_G1_signed.npy",
+      "sha256": "04ec76a9f03a96440f5b402cd151ef3c82140e21605efa3131745d482e10c79a",
+      "exposure": 60,
+      "points": [
+        "data/02_Cross60/calibration/h0_e060_f013.raw",
+        "data/02_Cross60/calibration/h0_e060_f014.raw",
+        "data/02_Cross60/point/002_cross_P0_e060.raw",
+        "data/02_Cross60/calibration/h0_e060_f016.raw",
+        "data/02_Cross60/calibration/h0_e060_f017.raw"
+      ],
+      "background": "Cross6",
+      "mode": "signed",
+      "mean_bits": 64,
+      "origin": "analysis_v1 / G1_h0_dn.npy"
+    },
+    "h1": {
+      "setup": "02_Cross60",
+      "file": "data/02_Cross60/psf/h1_G1_signed.npy",
+      "sha256": "1308b568cc49468ee892f7486fb9730ac6d04cb87da77e54502464e1a7b81872",
+      "exposure": 60,
+      "points": [
+        "data/02_Cross60/calibration/h1_e060_f034.raw",
+        "data/02_Cross60/calibration/h1_e060_f035.raw",
+        "data/02_Cross60/calibration/h1_e060_f036.raw",
+        "data/02_Cross60/point/003_cross_P1_minus20_e060.raw",
+        "data/02_Cross60/calibration/h1_e060_f038.raw"
+      ],
+      "background": "Cross6",
+      "mode": "signed",
+      "mean_bits": 64,
+      "origin": "analysis_v1 / G1_h1_dn.npy"
+    },
+    "P01": {
+      "setup": "06_PSF27",
+      "file": "data/06_PSF27/psf/P01_G1_signed.npy",
+      "sha256": "0c4e17d2e4163fd3759c0ba2efb9c6286b0d67389309e9d8803b64a650ca723d",
+      "exposure": 60,
+      "points": [
+        "data/06_PSF27/point/005_PSF_P01_e060.raw"
+      ],
+      "background": "Black_P01",
+      "mode": "signed",
+      "mean_bits": 64,
+      "origin": "analysis_matched_psf27 / P01 / G1_signed_float64_DN.npy"
+    },
+    "P02": {
+      "setup": "06_PSF27",
+      "file": "data/06_PSF27/psf/P02_G1_signed.npy",
+      "sha256": "fea54baeda2ddb6f8d5b7d575f8aa46e87267ccae47d28eb232f7bcf128fa2d2",
+      "exposure": 60,
+      "points": [
+        "data/06_PSF27/point/006_PSF_P02_e060.raw"
+      ],
+      "background": "Black_P02",
+      "mode": "signed",
+      "mean_bits": 64,
+      "origin": "analysis_matched_psf27 / P02 / G1_signed_float64_DN.npy"
+    },
+    "P03": {
+      "setup": "06_PSF27",
+      "file": "data/06_PSF27/psf/P03_G1_signed.npy",
+      "sha256": "3b5f166bde7c708cd16321bcaab6203fb2fa01a42e0b2122d7676f882bf99c56",
+      "exposure": 60,
+      "points": [
+        "data/06_PSF27/point/007_PSF_P03_e060.raw"
+      ],
+      "background": "Black_P03",
+      "mode": "signed",
+      "mean_bits": 64,
+      "origin": "analysis_matched_psf27 / P03 / G1_signed_float64_DN.npy"
+    },
+    "P04": {
+      "setup": "06_PSF27",
+      "file": "data/06_PSF27/psf/P04_G1_signed.npy",
+      "sha256": "a2f6f9375f1a6349d622c440518f366f130ef772974030e918abb63c43885db7",
+      "exposure": 60,
+      "points": [
+        "data/06_PSF27/point/008_PSF_P04_e060.raw"
+      ],
+      "background": "Black_P04",
+      "mode": "signed",
+      "mean_bits": 64,
+      "origin": "analysis_matched_psf27 / P04 / G1_signed_float64_DN.npy"
+    },
+    "P05": {
+      "setup": "06_PSF27",
+      "file": "data/06_PSF27/psf/P05_G1_signed.npy",
+      "sha256": "29d85ea75e5865802ca7caddd583cfb313c70c1e586c7a64e64c1b624c3c009a",
+      "exposure": 60,
+      "points": [
+        "data/06_PSF27/point/009_PSF_P05_e060.raw"
+      ],
+      "background": "Black_P05",
+      "mode": "signed",
+      "mean_bits": 64,
+      "origin": "analysis_matched_psf27 / P05 / G1_signed_float64_DN.npy"
+    },
+    "P06": {
+      "setup": "06_PSF27",
+      "file": "data/06_PSF27/psf/P06_G1_signed.npy",
+      "sha256": "c22f7192ce550f7e08844be74981893c459033ce9789d3ceed1dc12a1134d5e3",
+      "exposure": 60,
+      "points": [
+        "data/06_PSF27/point/010_PSF_P06_e060.raw"
+      ],
+      "background": "Black_P06",
+      "mode": "signed",
+      "mean_bits": 64,
+      "origin": "analysis_matched_psf27 / P06 / G1_signed_float64_DN.npy"
+    },
+    "P07": {
+      "setup": "06_PSF27",
+      "file": "data/06_PSF27/psf/P07_G1_signed.npy",
+      "sha256": "2eb6c8cfac83a1cbf2c9c1c36846f4f174871c416735d0315492ec1f3b65f5ea",
+      "exposure": 60,
+      "points": [
+        "data/06_PSF27/point/011_PSF_P07_e060.raw"
+      ],
+      "background": "Black_P07",
+      "mode": "signed",
+      "mean_bits": 64,
+      "origin": "analysis_matched_psf27 / P07 / G1_signed_float64_DN.npy"
+    },
+    "P08": {
+      "setup": "06_PSF27",
+      "file": "data/06_PSF27/psf/P08_G1_signed.npy",
+      "sha256": "328942e22b8b84c6ad4a79e0f20e6dc5f2d6e5d210645c8dd861535f14344f13",
+      "exposure": 60,
+      "points": [
+        "data/06_PSF27/point/012_PSF_P08_e060.raw"
+      ],
+      "background": "Black_P08",
+      "mode": "signed",
+      "mean_bits": 64,
+      "origin": "analysis_matched_psf27 / P08 / G1_signed_float64_DN.npy"
+    },
+    "P09": {
+      "setup": "06_PSF27",
+      "file": "data/06_PSF27/psf/P09_G1_signed.npy",
+      "sha256": "960a993ea4a997a80f0c6829c68343d5f9b9b4d43b116fc73fb64e9c6985e81f",
+      "exposure": 60,
+      "points": [
+        "data/06_PSF27/point/013_PSF_P09_e060.raw"
+      ],
+      "background": "Black_P09",
+      "mode": "signed",
+      "mean_bits": 64,
+      "origin": "analysis_matched_psf27 / P09 / G1_signed_float64_DN.npy"
+    },
+    "P10": {
+      "setup": "06_PSF27",
+      "file": "data/06_PSF27/psf/P10_G1_signed.npy",
+      "sha256": "236b54b37327c164a6ca254514b705ff1241ea1cabe815cdd75b0714b6dd10e5",
+      "exposure": 60,
+      "points": [
+        "data/06_PSF27/point/014_PSF_P10_e060.raw"
+      ],
+      "background": "Black_P10",
+      "mode": "signed",
+      "mean_bits": 64,
+      "origin": "analysis_matched_psf27 / P10 / G1_signed_float64_DN.npy"
+    },
+    "P11": {
+      "setup": "06_PSF27",
+      "file": "data/06_PSF27/psf/P11_G1_signed.npy",
+      "sha256": "c0900b125674d988dae6848359eebb5570541af7535a48c6da3105c30c958391",
+      "exposure": 60,
+      "points": [
+        "data/06_PSF27/point/015_PSF_P11_e060.raw"
+      ],
+      "background": "Black_P11",
+      "mode": "signed",
+      "mean_bits": 64,
+      "origin": "analysis_matched_psf27 / P11 / G1_signed_float64_DN.npy"
+    },
+    "P12": {
+      "setup": "06_PSF27",
+      "file": "data/06_PSF27/psf/P12_G1_signed.npy",
+      "sha256": "d0ea11015bbbb4a716a20347887eea73d0154bc899869d56dc6ac0e19401ad26",
+      "exposure": 60,
+      "points": [
+        "data/06_PSF27/point/016_PSF_P12_e060.raw"
+      ],
+      "background": "Black_P12",
+      "mode": "signed",
+      "mean_bits": 64,
+      "origin": "analysis_matched_psf27 / P12 / G1_signed_float64_DN.npy"
+    },
+    "P13": {
+      "setup": "06_PSF27",
+      "file": "data/06_PSF27/psf/P13_G1_signed.npy",
+      "sha256": "f58b2c5aa9f42880710a9faf0beb0d9da5457e7904f897c8c0ebaeadcfd781a1",
+      "exposure": 60,
+      "points": [
+        "data/06_PSF27/point/017_PSF_P13_e060.raw"
+      ],
+      "background": "Black_P13",
+      "mode": "signed",
+      "mean_bits": 64,
+      "origin": "analysis_matched_psf27 / P13 / G1_signed_float64_DN.npy"
+    },
+    "P14": {
+      "setup": "06_PSF27",
+      "file": "data/06_PSF27/psf/P14_G1_signed.npy",
+      "sha256": "8f20404589f85b368c37b9e460655f5713c752062ea6afe9c860d158e22e7500",
+      "exposure": 60,
+      "points": [
+        "data/06_PSF27/point/018_PSF_P14_e060.raw"
+      ],
+      "background": "Black_P14",
+      "mode": "signed",
+      "mean_bits": 64,
+      "origin": "analysis_matched_psf27 / P14 / G1_signed_float64_DN.npy"
+    },
+    "P15": {
+      "setup": "06_PSF27",
+      "file": "data/06_PSF27/psf/P15_G1_signed.npy",
+      "sha256": "971f64af9e4ccee63d5c7e2ad71dc1f51c45813ac752ad7518a1df4d387cea39",
+      "exposure": 60,
+      "points": [
+        "data/06_PSF27/point/019_PSF_P15_e060.raw"
+      ],
+      "background": "Black_P15",
+      "mode": "signed",
+      "mean_bits": 64,
+      "origin": "analysis_matched_psf27 / P15 / G1_signed_float64_DN.npy"
+    },
+    "P16": {
+      "setup": "06_PSF27",
+      "file": "data/06_PSF27/psf/P16_G1_signed.npy",
+      "sha256": "cc73da918ecbe0117ac3044f25dca95dc2606f86bd4a0c60d23b8d58dc4468ed",
+      "exposure": 60,
+      "points": [
+        "data/06_PSF27/point/020_PSF_P16_e060.raw"
+      ],
+      "background": "Black_P16",
+      "mode": "signed",
+      "mean_bits": 64,
+      "origin": "analysis_matched_psf27 / P16 / G1_signed_float64_DN.npy"
+    },
+    "P17": {
+      "setup": "06_PSF27",
+      "file": "data/06_PSF27/psf/P17_G1_signed.npy",
+      "sha256": "aae60d410c17f70bc11faaf4c18d754cba278ceaf9558d43d125d0f5bbbdc664",
+      "exposure": 60,
+      "points": [
+        "data/06_PSF27/point/021_PSF_P17_e060.raw"
+      ],
+      "background": "Black_P17",
+      "mode": "signed",
+      "mean_bits": 64,
+      "origin": "analysis_matched_psf27 / P17 / G1_signed_float64_DN.npy"
+    },
+    "P18": {
+      "setup": "06_PSF27",
+      "file": "data/06_PSF27/psf/P18_G1_signed.npy",
+      "sha256": "f0d75a4756d38c16c1e00bb761657e3b747b5bd96139f9d13de1ba17100e4b72",
+      "exposure": 60,
+      "points": [
+        "data/06_PSF27/point/022_PSF_P18_e060.raw"
+      ],
+      "background": "Black_P18",
+      "mode": "signed",
+      "mean_bits": 64,
+      "origin": "analysis_matched_psf27 / P18 / G1_signed_float64_DN.npy"
+    },
+    "P19": {
+      "setup": "06_PSF27",
+      "file": "data/06_PSF27/psf/P19_G1_signed.npy",
+      "sha256": "f739ef9987aeedd33fcef6c12486a5936527f60496c227d97d2207b08a9a492c",
+      "exposure": 60,
+      "points": [
+        "data/06_PSF27/point/023_PSF_P19_e060.raw"
+      ],
+      "background": "Black_P19",
+      "mode": "signed",
+      "mean_bits": 64,
+      "origin": "analysis_matched_psf27 / P19 / G1_signed_float64_DN.npy"
+    },
+    "P20": {
+      "setup": "06_PSF27",
+      "file": "data/06_PSF27/psf/P20_G1_signed.npy",
+      "sha256": "1ed20149ed1bb3ca306d1dc2fa1f9bdd8757678df762d13d86057cc717abd07b",
+      "exposure": 60,
+      "points": [
+        "data/06_PSF27/point/024_PSF_P20_e060.raw"
+      ],
+      "background": "Black_P20",
+      "mode": "signed",
+      "mean_bits": 64,
+      "origin": "analysis_matched_psf27 / P20 / G1_signed_float64_DN.npy"
+    },
+    "P21": {
+      "setup": "06_PSF27",
+      "file": "data/06_PSF27/psf/P21_G1_signed.npy",
+      "sha256": "b5308ae8852b6cfac5caf205467991077b3180ffdc775dd90a2b77a8c5314ff4",
+      "exposure": 60,
+      "points": [
+        "data/06_PSF27/point/025_PSF_P21_e060.raw"
+      ],
+      "background": "Black_P21",
+      "mode": "signed",
+      "mean_bits": 64,
+      "origin": "analysis_matched_psf27 / P21 / G1_signed_float64_DN.npy"
+    },
+    "P22": {
+      "setup": "06_PSF27",
+      "file": "data/06_PSF27/psf/P22_G1_signed.npy",
+      "sha256": "c357f325ac0544c8dbeb3e5cf9e38ae4ecd0c0c5b89a6371d323a43a090ec316",
+      "exposure": 60,
+      "points": [
+        "data/06_PSF27/point/026_PSF_P22_e060.raw"
+      ],
+      "background": "Black_P22",
+      "mode": "signed",
+      "mean_bits": 64,
+      "origin": "analysis_matched_psf27 / P22 / G1_signed_float64_DN.npy"
+    },
+    "P23": {
+      "setup": "06_PSF27",
+      "file": "data/06_PSF27/psf/P23_G1_signed.npy",
+      "sha256": "9dd7b0404cafdb5f32640b7b054be87b680a7063bcf89803658fb867a13e561c",
+      "exposure": 60,
+      "points": [
+        "data/06_PSF27/point/027_PSF_P23_e060.raw"
+      ],
+      "background": "Black_P23",
+      "mode": "signed",
+      "mean_bits": 64,
+      "origin": "analysis_matched_psf27 / P23 / G1_signed_float64_DN.npy"
+    },
+    "P24": {
+      "setup": "06_PSF27",
+      "file": "data/06_PSF27/psf/P24_G1_signed.npy",
+      "sha256": "188e93908691e5c0e555a3fca94b5813e1296cc027f937fa4a055a2e738f8a03",
+      "exposure": 60,
+      "points": [
+        "data/06_PSF27/point/028_PSF_P24_e060.raw"
+      ],
+      "background": "Black_P24",
+      "mode": "signed",
+      "mean_bits": 64,
+      "origin": "analysis_matched_psf27 / P24 / G1_signed_float64_DN.npy"
+    },
+    "P25": {
+      "setup": "06_PSF27",
+      "file": "data/06_PSF27/psf/P25_G1_signed.npy",
+      "sha256": "285bf0dbcc53437992a8279fa9fbf11cd2a3a0f4e35dbb6d93ee8d4ce36e5f59",
+      "exposure": 60,
+      "points": [
+        "data/06_PSF27/point/029_PSF_P25_e060.raw"
+      ],
+      "background": "Black_P25",
+      "mode": "signed",
+      "mean_bits": 64,
+      "origin": "analysis_matched_psf27 / P25 / G1_signed_float64_DN.npy"
+    },
+    "P26": {
+      "setup": "06_PSF27",
+      "file": "data/06_PSF27/psf/P26_G1_signed.npy",
+      "sha256": "e96d03b2b8dc9892adc40c0ce2399c88ae754cd419d57e16f95f322feb143af5",
+      "exposure": 60,
+      "points": [
+        "data/06_PSF27/point/030_PSF_P26_e060.raw"
+      ],
+      "background": "Black_P26",
+      "mode": "signed",
+      "mean_bits": 64,
+      "origin": "analysis_matched_psf27 / P26 / G1_signed_float64_DN.npy"
+    },
+    "P27": {
+      "setup": "06_PSF27",
+      "file": "data/06_PSF27/psf/P27_G1_signed.npy",
+      "sha256": "b97f1ec4cd54553761290310986386ac268ae9763f43a5818c2a44ae0b1fc581",
+      "exposure": 60,
+      "points": [
+        "data/06_PSF27/point/031_PSF_P27_e060.raw"
+      ],
+      "background": "Black_P27",
+      "mode": "signed",
+      "mean_bits": 64,
+      "origin": "analysis_matched_psf27 / P27 / G1_signed_float64_DN.npy"
+    },
+    "Flash14": {
+      "setup": "07_P14",
+      "file": "data/07_P14/psf/Flash14_G1_sum1.npy",
+      "sha256": "835033c8eed1afd687c8f8cb8f5466e1eadb7f69031cb3096810336e535b3f0f",
+      "exposure": 60,
+      "points": [
+        "data/07_P14/calibration/Flash14_e060_f011.raw",
+        "data/07_P14/point/032_P14_flash_e060.raw",
+        "data/07_P14/calibration/Flash14_e060_f013.raw"
+      ],
+      "background": "Flash3",
+      "mode": "sum1",
+      "mean_bits": 32,
+      "origin": "P14 手机闪光灯，G1_PSF_sum1_signed_float64.npy"
+    },
+    "Rect45": {
+      "setup": "09_Rect45",
+      "file": "data/09_Rect45/psf/Rect45_G1_uncorrected_sum1.npy",
+      "sha256": "eeab72b9b708a6c4336ac43612272e21119a5594e4b1cbd64e221f9cd07d913f",
+      "exposure": 45,
+      "points": [
+        "data/09_Rect45/point/033_rect_e045.raw"
+      ],
+      "background": null,
+      "mode": "uncorrected_sum1",
+      "mean_bits": 64,
+      "origin": "PSF_latest_uncorrected / G1_PSF_sum1_signed_float64.npy"
+    },
+    "RectV4": {
+      "setup": "10_RectV4",
+      "file": "data/10_RectV4/psf/RectV4_G1_sum1.npy",
+      "sha256": "14571d8b9198cf488877ee57bc25c1d01335cc99bcf22fca74f356518d7039f1",
+      "exposure": 60,
+      "points": [
+        "data/10_RectV4/calibration/RectV4_e060_f007.raw",
+        "data/10_RectV4/point/034_rect_v4_e060.raw",
+        "data/10_RectV4/calibration/RectV4_e060_f009.raw"
+      ],
+      "background": "V4cal",
+      "mode": "sum1",
+      "mean_bits": 32,
+      "origin": "矩形光阑 v4，G1_PSF_sum1_signed_float64.npy"
+    },
+    "V3": {
+      "setup": "11_V3",
+      "file": "data/11_V3/psf/V3_G1_sum1.npy",
+      "sha256": "5d4c9a20d1ad6a04b8e952dbbdd02ae8cbbe4e0c3daf2a2943c68e844841aa79",
+      "exposure": 20,
+      "points": [
+        "data/11_V3/calibration/V3_e020_f655.raw",
+        "data/11_V3/point/035_PSF_v3_e020.raw",
+        "data/11_V3/calibration/V3_e020_f657.raw"
+      ],
+      "background": "V3cal",
+      "mode": "sum1",
+      "mean_bits": 64,
+      "origin": "第三版编码元件，G1 归一化 PSF"
+    }
+  },
+  "frames": {
+    "001": {
+      "id": "001",
+      "setup": "01_Z400",
+      "raw": "data/01_Z400/point/001_z400_e080.raw",
+      "psf": [
+        "Z400"
+      ],
+      "background": "Z10",
+      "status": "标定",
+      "note": "10 帧点源均值减去前后 10 帧背景均值。400 mm 候选核。",
+      "basis": "experiment_setup.json · psf_batch_v1",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 80
+    },
+    "002": {
+      "id": "002",
+      "setup": "02_Cross60",
+      "raw": "data/02_Cross60/point/002_cross_P0_e060.raw",
+      "psf": [
+        "h0"
+      ],
+      "background": "Cross6",
+      "status": "标定",
+      "note": "X = 0 mm。只用前 5 张点源，扣 6 张合并背景。",
+      "basis": "analysis_v1/source_frames.json",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 60
+    },
+    "003": {
+      "id": "003",
+      "setup": "02_Cross60",
+      "raw": "data/02_Cross60/point/003_cross_P1_minus20_e060.raw",
+      "psf": [
+        "h1"
+      ],
+      "background": "Cross6",
+      "status": "标定",
+      "note": "X = -20 mm。只用前 5 张点源，扣 6 张合并背景。",
+      "basis": "analysis_v1/source_frames.json",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 60
+    },
+    "004": {
+      "id": "004",
+      "setup": "02_Cross60",
+      "raw": "data/02_Cross60/point/004_cross_Q_e060.raw",
+      "psf": [
+        "h0",
+        "h1"
+      ],
+      "background": "Cross6",
+      "status": "同批对照",
+      "note": "Q 位于 X = −10 mm。单帧留出测试，分别用两核对照，未用 Q 训练新核。",
+      "basis": "analysis_v1/source_frames.json",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "9a5e5253f088498b7203dd4ab6e986709d9312ff5a7615fc5fe15cbb8a729c05",
+      "measurement_reference": "G1_Q_single2_dn.npy",
+      "measurement_file_sha256": "b3aecfef1551f01a366ee2489aa37d8025ef481ffe7f45350db949ed849b5f75"
+    },
+    "005": {
+      "id": "005",
+      "setup": "06_PSF27",
+      "raw": "data/06_PSF27/point/005_PSF_P01_e060.raw",
+      "psf": [
+        "P01"
+      ],
+      "background": "Black_P01",
+      "status": "标定",
+      "note": "P01 点源扣同点位第 57 帧黑屏，保留负值。",
+      "basis": "analysis_matched_psf27 / PAIR_METADATA.json",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 60
+    },
+    "006": {
+      "id": "006",
+      "setup": "06_PSF27",
+      "raw": "data/06_PSF27/point/006_PSF_P02_e060.raw",
+      "psf": [
+        "P02"
+      ],
+      "background": "Black_P02",
+      "status": "标定",
+      "note": "P02 点源扣同点位第 58 帧黑屏，保留负值。",
+      "basis": "analysis_matched_psf27 / PAIR_METADATA.json",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 60
+    },
+    "007": {
+      "id": "007",
+      "setup": "06_PSF27",
+      "raw": "data/06_PSF27/point/007_PSF_P03_e060.raw",
+      "psf": [
+        "P03"
+      ],
+      "background": "Black_P03",
+      "status": "标定",
+      "note": "P03 点源扣同点位第 59 帧黑屏，保留负值。",
+      "basis": "analysis_matched_psf27 / PAIR_METADATA.json",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 60
+    },
+    "008": {
+      "id": "008",
+      "setup": "06_PSF27",
+      "raw": "data/06_PSF27/point/008_PSF_P04_e060.raw",
+      "psf": [
+        "P04"
+      ],
+      "background": "Black_P04",
+      "status": "标定",
+      "note": "P04 点源扣同点位第 60 帧黑屏，保留负值。",
+      "basis": "analysis_matched_psf27 / PAIR_METADATA.json",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 60
+    },
+    "009": {
+      "id": "009",
+      "setup": "06_PSF27",
+      "raw": "data/06_PSF27/point/009_PSF_P05_e060.raw",
+      "psf": [
+        "P05"
+      ],
+      "background": "Black_P05",
+      "status": "标定",
+      "note": "P05 点源扣同点位第 61 帧黑屏，保留负值。",
+      "basis": "analysis_matched_psf27 / PAIR_METADATA.json",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 60
+    },
+    "010": {
+      "id": "010",
+      "setup": "06_PSF27",
+      "raw": "data/06_PSF27/point/010_PSF_P06_e060.raw",
+      "psf": [
+        "P06"
+      ],
+      "background": "Black_P06",
+      "status": "标定",
+      "note": "P06 点源扣同点位第 62 帧黑屏，保留负值。",
+      "basis": "analysis_matched_psf27 / PAIR_METADATA.json",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 60
+    },
+    "011": {
+      "id": "011",
+      "setup": "06_PSF27",
+      "raw": "data/06_PSF27/point/011_PSF_P07_e060.raw",
+      "psf": [
+        "P07"
+      ],
+      "background": "Black_P07",
+      "status": "标定",
+      "note": "P07 点源扣同点位第 63 帧黑屏，保留负值。",
+      "basis": "analysis_matched_psf27 / PAIR_METADATA.json",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 60
+    },
+    "012": {
+      "id": "012",
+      "setup": "06_PSF27",
+      "raw": "data/06_PSF27/point/012_PSF_P08_e060.raw",
+      "psf": [
+        "P08"
+      ],
+      "background": "Black_P08",
+      "status": "标定",
+      "note": "P08 点源扣同点位第 64 帧黑屏，保留负值。",
+      "basis": "analysis_matched_psf27 / PAIR_METADATA.json",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 60
+    },
+    "013": {
+      "id": "013",
+      "setup": "06_PSF27",
+      "raw": "data/06_PSF27/point/013_PSF_P09_e060.raw",
+      "psf": [
+        "P09"
+      ],
+      "background": "Black_P09",
+      "status": "标定",
+      "note": "P09 点源扣同点位第 65 帧黑屏，保留负值。",
+      "basis": "analysis_matched_psf27 / PAIR_METADATA.json",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 60
+    },
+    "014": {
+      "id": "014",
+      "setup": "06_PSF27",
+      "raw": "data/06_PSF27/point/014_PSF_P10_e060.raw",
+      "psf": [
+        "P10"
+      ],
+      "background": "Black_P10",
+      "status": "标定",
+      "note": "P10 点源扣同点位第 66 帧黑屏，保留负值。",
+      "basis": "analysis_matched_psf27 / PAIR_METADATA.json",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 60
+    },
+    "015": {
+      "id": "015",
+      "setup": "06_PSF27",
+      "raw": "data/06_PSF27/point/015_PSF_P11_e060.raw",
+      "psf": [
+        "P11"
+      ],
+      "background": "Black_P11",
+      "status": "标定",
+      "note": "P11 点源扣同点位第 67 帧黑屏，保留负值。",
+      "basis": "analysis_matched_psf27 / PAIR_METADATA.json",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 60
+    },
+    "016": {
+      "id": "016",
+      "setup": "06_PSF27",
+      "raw": "data/06_PSF27/point/016_PSF_P12_e060.raw",
+      "psf": [
+        "P12"
+      ],
+      "background": "Black_P12",
+      "status": "标定",
+      "note": "P12 点源扣同点位第 68 帧黑屏，保留负值。",
+      "basis": "analysis_matched_psf27 / PAIR_METADATA.json",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 60
+    },
+    "017": {
+      "id": "017",
+      "setup": "06_PSF27",
+      "raw": "data/06_PSF27/point/017_PSF_P13_e060.raw",
+      "psf": [
+        "P13"
+      ],
+      "background": "Black_P13",
+      "status": "标定",
+      "note": "P13 点源扣同点位第 69 帧黑屏，保留负值。",
+      "basis": "analysis_matched_psf27 / PAIR_METADATA.json",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 60
+    },
+    "018": {
+      "id": "018",
+      "setup": "06_PSF27",
+      "raw": "data/06_PSF27/point/018_PSF_P14_e060.raw",
+      "psf": [
+        "P14"
+      ],
+      "background": "Black_P14",
+      "status": "标定",
+      "note": "P14 点源扣同点位第 70 帧黑屏，保留负值。",
+      "basis": "analysis_matched_psf27 / PAIR_METADATA.json",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 60
+    },
+    "019": {
+      "id": "019",
+      "setup": "06_PSF27",
+      "raw": "data/06_PSF27/point/019_PSF_P15_e060.raw",
+      "psf": [
+        "P15"
+      ],
+      "background": "Black_P15",
+      "status": "标定",
+      "note": "P15 点源扣同点位第 71 帧黑屏，保留负值。",
+      "basis": "analysis_matched_psf27 / PAIR_METADATA.json",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 60
+    },
+    "020": {
+      "id": "020",
+      "setup": "06_PSF27",
+      "raw": "data/06_PSF27/point/020_PSF_P16_e060.raw",
+      "psf": [
+        "P16"
+      ],
+      "background": "Black_P16",
+      "status": "标定",
+      "note": "P16 点源扣同点位第 72 帧黑屏，保留负值。",
+      "basis": "analysis_matched_psf27 / PAIR_METADATA.json",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 60
+    },
+    "021": {
+      "id": "021",
+      "setup": "06_PSF27",
+      "raw": "data/06_PSF27/point/021_PSF_P17_e060.raw",
+      "psf": [
+        "P17"
+      ],
+      "background": "Black_P17",
+      "status": "标定",
+      "note": "P17 点源扣同点位第 73 帧黑屏，保留负值。",
+      "basis": "analysis_matched_psf27 / PAIR_METADATA.json",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 60
+    },
+    "022": {
+      "id": "022",
+      "setup": "06_PSF27",
+      "raw": "data/06_PSF27/point/022_PSF_P18_e060.raw",
+      "psf": [
+        "P18"
+      ],
+      "background": "Black_P18",
+      "status": "标定",
+      "note": "P18 点源扣同点位第 74 帧黑屏，保留负值。",
+      "basis": "analysis_matched_psf27 / PAIR_METADATA.json",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 60
+    },
+    "023": {
+      "id": "023",
+      "setup": "06_PSF27",
+      "raw": "data/06_PSF27/point/023_PSF_P19_e060.raw",
+      "psf": [
+        "P19"
+      ],
+      "background": "Black_P19",
+      "status": "标定",
+      "note": "P19 点源扣同点位第 75 帧黑屏，保留负值。",
+      "basis": "analysis_matched_psf27 / PAIR_METADATA.json",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 60
+    },
+    "024": {
+      "id": "024",
+      "setup": "06_PSF27",
+      "raw": "data/06_PSF27/point/024_PSF_P20_e060.raw",
+      "psf": [
+        "P20"
+      ],
+      "background": "Black_P20",
+      "status": "标定",
+      "note": "P20 点源扣同点位第 76 帧黑屏，保留负值。",
+      "basis": "analysis_matched_psf27 / PAIR_METADATA.json",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 60
+    },
+    "025": {
+      "id": "025",
+      "setup": "06_PSF27",
+      "raw": "data/06_PSF27/point/025_PSF_P21_e060.raw",
+      "psf": [
+        "P21"
+      ],
+      "background": "Black_P21",
+      "status": "标定",
+      "note": "P21 点源扣同点位第 77 帧黑屏，保留负值。",
+      "basis": "analysis_matched_psf27 / PAIR_METADATA.json",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 60
+    },
+    "026": {
+      "id": "026",
+      "setup": "06_PSF27",
+      "raw": "data/06_PSF27/point/026_PSF_P22_e060.raw",
+      "psf": [
+        "P22"
+      ],
+      "background": "Black_P22",
+      "status": "标定",
+      "note": "P22 点源扣同点位第 78 帧黑屏，保留负值。",
+      "basis": "analysis_matched_psf27 / PAIR_METADATA.json",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 60
+    },
+    "027": {
+      "id": "027",
+      "setup": "06_PSF27",
+      "raw": "data/06_PSF27/point/027_PSF_P23_e060.raw",
+      "psf": [
+        "P23"
+      ],
+      "background": "Black_P23",
+      "status": "标定",
+      "note": "P23 点源扣同点位第 79 帧黑屏，保留负值。",
+      "basis": "analysis_matched_psf27 / PAIR_METADATA.json",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 60
+    },
+    "028": {
+      "id": "028",
+      "setup": "06_PSF27",
+      "raw": "data/06_PSF27/point/028_PSF_P24_e060.raw",
+      "psf": [
+        "P24"
+      ],
+      "background": "Black_P24",
+      "status": "标定",
+      "note": "P24 点源扣同点位第 80 帧黑屏，保留负值。",
+      "basis": "analysis_matched_psf27 / PAIR_METADATA.json",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 60
+    },
+    "029": {
+      "id": "029",
+      "setup": "06_PSF27",
+      "raw": "data/06_PSF27/point/029_PSF_P25_e060.raw",
+      "psf": [
+        "P25"
+      ],
+      "background": "Black_P25",
+      "status": "标定",
+      "note": "P25 点源扣同点位第 81 帧黑屏，保留负值。",
+      "basis": "analysis_matched_psf27 / PAIR_METADATA.json",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 60
+    },
+    "030": {
+      "id": "030",
+      "setup": "06_PSF27",
+      "raw": "data/06_PSF27/point/030_PSF_P26_e060.raw",
+      "psf": [
+        "P26"
+      ],
+      "background": "Black_P26",
+      "status": "标定",
+      "note": "P26 点源扣同点位第 82 帧黑屏，保留负值。",
+      "basis": "analysis_matched_psf27 / PAIR_METADATA.json",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 60
+    },
+    "031": {
+      "id": "031",
+      "setup": "06_PSF27",
+      "raw": "data/06_PSF27/point/031_PSF_P27_e060.raw",
+      "psf": [
+        "P27"
+      ],
+      "background": "Black_P27",
+      "status": "标定",
+      "note": "P27 点源扣同点位第 83 帧黑屏，保留负值。",
+      "basis": "analysis_matched_psf27 / PAIR_METADATA.json",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 60
+    },
+    "032": {
+      "id": "032",
+      "setup": "07_P14",
+      "raw": "data/07_P14/point/032_P14_flash_e060.raw",
+      "psf": [
+        "Flash14"
+      ],
+      "background": "Flash3",
+      "status": "标定",
+      "note": "三帧手机闪光灯点源和三帧标定背景。",
+      "basis": "phoneflash_exposure · phoneflash_background60",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 60
+    },
+    "033": {
+      "id": "033",
+      "setup": "09_Rect45",
+      "raw": "data/09_Rect45/point/033_rect_e045.raw",
+      "psf": [
+        "Rect45"
+      ],
+      "background": null,
+      "status": "未扣背景",
+      "note": "点源直接归一化，场景直接取 G1，均未扣背景。临时核。",
+      "basis": "PSF_METADATA.json · SESSION_PLAN.json",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 45
+    },
+    "034": {
+      "id": "034",
+      "setup": "10_RectV4",
+      "raw": "data/10_RectV4/point/034_rect_v4_e060.raw",
+      "psf": [
+        "RectV4"
+      ],
+      "background": "V4cal",
+      "status": "标定",
+      "note": "标定点源 7–9，遮挡背景 10–12。",
+      "basis": "rectaperture_resized4 · v4_background",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 60
+    },
+    "035": {
+      "id": "035",
+      "setup": "11_V3",
+      "raw": "data/11_V3/point/035_PSF_v3_e020.raw",
+      "psf": [
+        "V3"
+      ],
+      "background": "V3cal",
+      "status": "标定",
+      "note": "标定点源 655–657，遮挡背景 658–660。",
+      "basis": "v3 原始标定批次",
+      "companion": [],
+      "kind": "calibration",
+      "exposure": 20
+    },
+    "036": {
+      "id": "036",
+      "setup": "03_Tablet",
+      "raw": "data/03_Tablet/letter/036_L_tablet_e060.raw",
+      "psf": [
+        "h1",
+        "h0"
+      ],
+      "background": "Cross6",
+      "status": "历史复用",
+      "note": "断电后 L，采用旧核与旧背景，非同场。",
+      "basis": "scene_after_powercycle",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "3f3a95d741d3b41ff6a8a00e96dcfcc74ade35300657b596ceb1649c613514a2",
+      "measurement_reference": "G1_measurement_dn.npy",
+      "measurement_file_sha256": "21fc6e61dac2bf660e753312048d7da5a2567ec4a8d15750653bad08c97a5d99"
+    },
+    "037": {
+      "id": "037",
+      "setup": "03_Tablet",
+      "raw": "data/03_Tablet/letter/037_L_controlled_e060.raw",
+      "psf": [
+        "h1",
+        "h0"
+      ],
+      "background": "TabletB3",
+      "status": "旧核配同场背景",
+      "note": "L3 配第 7 帧 B3。旧 Cross6 仅作历史对照，五张黑屏均值另用于后续批次。",
+      "basis": "controlled_L_black / REPORT_zh.md",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "94a66b0e4793bcb6c4c53a20b53d6f7eb9a47bdebe9a22f4eedb60f38998aeb2",
+      "measurement_reference": "G1_matched_pair_L3_single_dn.npy",
+      "measurement_file_sha256": "232a263a21941cf6c0cad9e5a6ca93d314879cd5694373efb8629fb547ba4b3d"
+    },
+    "038": {
+      "id": "038",
+      "setup": "03_Tablet",
+      "raw": "data/03_Tablet/letter/038_L_natural_e060.raw",
+      "psf": [
+        "h1",
+        "h0"
+      ],
+      "background": "Tablet5",
+      "status": "历史复用",
+      "note": "沿用 h1、h0 及 历史平板 B1–B5 的平均黑屏。非同期。",
+      "basis": "本批报告与 frozen 历史黑屏",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "4c4beaa5544864879fa8276128307ce05ac9a7d1b0e31ac8360a1a883af28ba0",
+      "measurement_reference": "G1_signed_dn.npy",
+      "measurement_file_sha256": "8922c0ca9b1f296f77cf569b9eda18c1da9633b719a90dbdb38bf02d6b0c94a6"
+    },
+    "039": {
+      "id": "039",
+      "setup": "03_Tablet",
+      "raw": "data/03_Tablet/letter/039_L_mirrored_e060.raw",
+      "psf": [
+        "h1",
+        "h0"
+      ],
+      "background": "Tablet5",
+      "status": "历史复用",
+      "note": "沿用 h1、h0 及 历史平板 B1–B5 的平均黑屏。非同期。",
+      "basis": "本批报告与 frozen 历史黑屏",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "cb067613a17f64846ceed10ec3f61a0945f1cac4be4d45da45a3d66c978a8c94",
+      "measurement_reference": "G1_signed_dn.npy",
+      "measurement_file_sha256": "44defdc9dab8da7cf2f4013bc318e7e422699d1396a27fc12e8eec97b78475f2"
+    },
+    "040": {
+      "id": "040",
+      "setup": "05_E27",
+      "raw": "data/05_E27/letter/040_E_P01_e060.raw",
+      "psf": [
+        "h0",
+        "h1"
+      ],
+      "background": "Cross6",
+      "status": "历史复用",
+      "note": "使用旧核与旧背景。不能按点位套用后续新核。",
+      "basis": "existing_PSF_position_replay_v1 / README_zh.txt",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "a0daf1f537c1bdcd78899ed4e43fc0b8610f20a9e287fc271078d0a53609fa27",
+      "measurement_reference": "P01_G1_old_background_signed_dn.npy",
+      "measurement_file_sha256": "01b6c3cec9b05f6c33cecb57ef6390577239df6d09a2363458c6e65c3039477e"
+    },
+    "041": {
+      "id": "041",
+      "setup": "05_E27",
+      "raw": "data/05_E27/letter/041_E_P02_e060.raw",
+      "psf": [
+        "h0",
+        "h1"
+      ],
+      "background": "Cross6",
+      "status": "历史复用",
+      "note": "使用旧核与旧背景。不能按点位套用后续新核。",
+      "basis": "existing_PSF_position_replay_v1 / README_zh.txt",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "2c6af86482851d5bb4fca3c40e92801ff377a9d8512debd174182c3fc9c98f03",
+      "measurement_reference": "P02_G1_old_background_signed_dn.npy",
+      "measurement_file_sha256": "c875b7a781d64c9cfbc26695da228a1cf88801659a9708a066b7af9d21109918"
+    },
+    "042": {
+      "id": "042",
+      "setup": "05_E27",
+      "raw": "data/05_E27/letter/042_E_P03_e060.raw",
+      "psf": [
+        "h0",
+        "h1"
+      ],
+      "background": "Cross6",
+      "status": "历史复用",
+      "note": "使用旧核与旧背景。不能按点位套用后续新核。",
+      "basis": "existing_PSF_position_replay_v1 / README_zh.txt",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "c738e1372eb13e1f8627ea103d922bd3ad94b353abad2afb1e7b456d415e52b9",
+      "measurement_reference": "P03_G1_old_background_signed_dn.npy",
+      "measurement_file_sha256": "0da6d1d5acd8a909e62b084af9a9d314e84c6469f789920fea8a9e0267077f23"
+    },
+    "043": {
+      "id": "043",
+      "setup": "05_E27",
+      "raw": "data/05_E27/letter/043_E_P04_e060.raw",
+      "psf": [
+        "h0",
+        "h1"
+      ],
+      "background": "Cross6",
+      "status": "历史复用",
+      "note": "使用旧核与旧背景。不能按点位套用后续新核。",
+      "basis": "existing_PSF_position_replay_v1 / README_zh.txt",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "e1f4ed7d63d4517aa16d7e353abb2d6964ea6cd6e825883432f857577a837091",
+      "measurement_reference": "P04_G1_old_background_signed_dn.npy",
+      "measurement_file_sha256": "541f7b16f57833e12c625af1b4b1572fcb96ceaf1d26a55cb9f408aac458731a"
+    },
+    "044": {
+      "id": "044",
+      "setup": "05_E27",
+      "raw": "data/05_E27/letter/044_E_P05_e060.raw",
+      "psf": [
+        "h0",
+        "h1"
+      ],
+      "background": "Cross6",
+      "status": "历史复用",
+      "note": "使用旧核与旧背景。不能按点位套用后续新核。",
+      "basis": "existing_PSF_position_replay_v1 / README_zh.txt",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "6a8a217823591cdf4e1a076a68b2175c2f895b97551d233054401576eb78c165",
+      "measurement_reference": "P05_G1_old_background_signed_dn.npy",
+      "measurement_file_sha256": "244f8a478a6c9c7fd2263c9e02474cc902bbc6ad51ba26d08a350cf824016fe2"
+    },
+    "045": {
+      "id": "045",
+      "setup": "05_E27",
+      "raw": "data/05_E27/letter/045_E_P06_e060.raw",
+      "psf": [
+        "h0",
+        "h1"
+      ],
+      "background": "Cross6",
+      "status": "历史复用",
+      "note": "使用旧核与旧背景。不能按点位套用后续新核。",
+      "basis": "existing_PSF_position_replay_v1 / README_zh.txt",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "63031c6c715eb305b5a5173f5f29fac3de6b238cc1a6086a68a22dd668ad2069",
+      "measurement_reference": "P06_G1_old_background_signed_dn.npy",
+      "measurement_file_sha256": "75dc83bf48bcaab7b9ad6e52ead22fcc0dfb82ab1374e56211aeca3579db06f2"
+    },
+    "046": {
+      "id": "046",
+      "setup": "05_E27",
+      "raw": "data/05_E27/letter/046_E_P07_e060.raw",
+      "psf": [
+        "h0",
+        "h1"
+      ],
+      "background": "Cross6",
+      "status": "历史复用",
+      "note": "使用旧核与旧背景。不能按点位套用后续新核。",
+      "basis": "existing_PSF_position_replay_v1 / README_zh.txt",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "f9ba6701e0583bbb171837cb00668247a4d4cafea26800ade8a1a0dd520a16fb",
+      "measurement_reference": "P07_G1_old_background_signed_dn.npy",
+      "measurement_file_sha256": "734d1cdb6bef71790ac771bd993b72c1b0f749e7155388a4d9e21b58b00ad583"
+    },
+    "047": {
+      "id": "047",
+      "setup": "05_E27",
+      "raw": "data/05_E27/letter/047_E_P08_e060.raw",
+      "psf": [
+        "h0",
+        "h1"
+      ],
+      "background": "Cross6",
+      "status": "历史复用",
+      "note": "使用旧核与旧背景。不能按点位套用后续新核。",
+      "basis": "existing_PSF_position_replay_v1 / README_zh.txt",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "be5f50329c1c7481a641158bbc69205600607c3da722dd7ad082e8d3b31255e6",
+      "measurement_reference": "P08_G1_old_background_signed_dn.npy",
+      "measurement_file_sha256": "405d1b2842cc065d42fbe54544d71c78c60d70df89988c4a12987c4cadf1e4f4"
+    },
+    "048": {
+      "id": "048",
+      "setup": "05_E27",
+      "raw": "data/05_E27/letter/048_E_P09_e060.raw",
+      "psf": [
+        "h0",
+        "h1"
+      ],
+      "background": "Cross6",
+      "status": "历史复用",
+      "note": "使用旧核与旧背景。不能按点位套用后续新核。",
+      "basis": "existing_PSF_position_replay_v1 / README_zh.txt",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "0a60db5df317fd9f47483774feb10ea54d68269ee04815bee57f8e27cbabdc47",
+      "measurement_reference": "P09_G1_old_background_signed_dn.npy",
+      "measurement_file_sha256": "e775a78a15c81ba1331f73925316b05c6743fcf53e5638e201c13d90e6401d1c"
+    },
+    "049": {
+      "id": "049",
+      "setup": "05_E27",
+      "raw": "data/05_E27/letter/049_E_P10_e060.raw",
+      "psf": [
+        "h0",
+        "h1"
+      ],
+      "background": "Cross6",
+      "status": "历史复用",
+      "note": "使用旧核与旧背景。不能按点位套用后续新核。",
+      "basis": "existing_PSF_position_replay_v1 / README_zh.txt",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "f7f35e6bb7ed0858f880eccf9528462eb8178d05ac4c2b4769c43710c6ee4a8b",
+      "measurement_reference": "P10_G1_old_background_signed_dn.npy",
+      "measurement_file_sha256": "c03c0b16f0f4e7569b4579c4ce884a58d01e3b03586909890ae2b500cf3e190d"
+    },
+    "050": {
+      "id": "050",
+      "setup": "05_E27",
+      "raw": "data/05_E27/letter/050_E_P11_e060.raw",
+      "psf": [
+        "h0",
+        "h1"
+      ],
+      "background": "Cross6",
+      "status": "历史复用",
+      "note": "使用旧核与旧背景。不能按点位套用后续新核。",
+      "basis": "existing_PSF_position_replay_v1 / README_zh.txt",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "8a9318d455d036e06a5cd32e01b276b2d1469a194387f86c4237a91ea8d52cc6",
+      "measurement_reference": "P11_G1_old_background_signed_dn.npy",
+      "measurement_file_sha256": "5443c1b363d0e49e16aadc6f8fea0eb1ab384f1b0cdf947097be37f617b5ce97"
+    },
+    "051": {
+      "id": "051",
+      "setup": "05_E27",
+      "raw": "data/05_E27/letter/051_E_P12_e060.raw",
+      "psf": [
+        "h0",
+        "h1"
+      ],
+      "background": "Cross6",
+      "status": "历史复用",
+      "note": "使用旧核与旧背景。不能按点位套用后续新核。",
+      "basis": "existing_PSF_position_replay_v1 / README_zh.txt",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "51f8d1f6ad06795b1a3e634b0cd1d2e9a3a4d643bc5b667b199314397897535d",
+      "measurement_reference": "P12_G1_old_background_signed_dn.npy",
+      "measurement_file_sha256": "28503925a98052407f25f464836e1f749cbeeb70ba0461be8d010dcdc757ead2"
+    },
+    "052": {
+      "id": "052",
+      "setup": "05_E27",
+      "raw": "data/05_E27/letter/052_E_P13_e060.raw",
+      "psf": [
+        "h0",
+        "h1"
+      ],
+      "background": "Cross6",
+      "status": "历史复用",
+      "note": "使用旧核与旧背景。不能按点位套用后续新核。",
+      "basis": "existing_PSF_position_replay_v1 / README_zh.txt",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "c7c8fdc3ece488affe9359508b6d2ae994bc9f96aa0fcc24849a679634ff6111",
+      "measurement_reference": "P13_G1_old_background_signed_dn.npy",
+      "measurement_file_sha256": "c7ed6e4ae3ee65453e97d745174e18d0718027ec0226ffdd5648ca5c1d5690fe"
+    },
+    "053": {
+      "id": "053",
+      "setup": "05_E27",
+      "raw": "data/05_E27/letter/053_E_P14_e060.raw",
+      "psf": [
+        "h0",
+        "h1"
+      ],
+      "background": "Cross6",
+      "status": "历史复用",
+      "note": "使用旧核与旧背景。不能按点位套用后续新核。",
+      "basis": "existing_PSF_position_replay_v1 / README_zh.txt",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "ec6b544ee2a11b2fdc753f68b88a9a202bb674b0ee6c49b2645598f2878b8e05",
+      "measurement_reference": "P14_G1_old_background_signed_dn.npy",
+      "measurement_file_sha256": "5277c4462fdbeede97915c4cde988fea7b20b99a72d43d039d659004de71fb1c"
+    },
+    "054": {
+      "id": "054",
+      "setup": "05_E27",
+      "raw": "data/05_E27/letter/054_E_P15_e060.raw",
+      "psf": [
+        "h0",
+        "h1"
+      ],
+      "background": "Cross6",
+      "status": "历史复用",
+      "note": "使用旧核与旧背景。不能按点位套用后续新核。",
+      "basis": "existing_PSF_position_replay_v1 / README_zh.txt",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "7cdc9a5a39a74db9a105eec9988f0604b5eb8037dccd1c3b4acd1604ee4fd238",
+      "measurement_reference": "P15_G1_old_background_signed_dn.npy",
+      "measurement_file_sha256": "02e6f17a44c4917e59a152cb2b0ec69728158ca3f64d64121d3aa43d9f3f6e6a"
+    },
+    "055": {
+      "id": "055",
+      "setup": "05_E27",
+      "raw": "data/05_E27/letter/055_E_P16_e060.raw",
+      "psf": [
+        "h0",
+        "h1"
+      ],
+      "background": "Cross6",
+      "status": "历史复用",
+      "note": "使用旧核与旧背景。不能按点位套用后续新核。",
+      "basis": "existing_PSF_position_replay_v1 / README_zh.txt",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "061386a710a1bb06520ffe025da66ea8d753b7625244579869fa5edaa6fdde56",
+      "measurement_reference": "P16_G1_old_background_signed_dn.npy",
+      "measurement_file_sha256": "c101c289e27a6eb3b0a0d0fcceb603c8006db131143408ce284f8b1d7b5c3267"
+    },
+    "056": {
+      "id": "056",
+      "setup": "05_E27",
+      "raw": "data/05_E27/letter/056_E_P17_e060.raw",
+      "psf": [
+        "h0",
+        "h1"
+      ],
+      "background": "Cross6",
+      "status": "历史复用",
+      "note": "使用旧核与旧背景。不能按点位套用后续新核。",
+      "basis": "existing_PSF_position_replay_v1 / README_zh.txt",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "0bfc29e9394a521b8fbc652f9ab569163b4c26e2da5500d813f7a012d82ded9b",
+      "measurement_reference": "P17_G1_old_background_signed_dn.npy",
+      "measurement_file_sha256": "4f2afe5610fdbfe18264119f9a59b3dc818c3a48dd041f3cffa78e41ff9e3f7e"
+    },
+    "057": {
+      "id": "057",
+      "setup": "05_E27",
+      "raw": "data/05_E27/letter/057_E_P18_e060.raw",
+      "psf": [
+        "h0",
+        "h1"
+      ],
+      "background": "Cross6",
+      "status": "历史复用",
+      "note": "使用旧核与旧背景。不能按点位套用后续新核。",
+      "basis": "existing_PSF_position_replay_v1 / README_zh.txt",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "bdf0ee885bffa3f5aa4d23bcf90dbb77889598fe0d60091d2cdb5ba38d7997a3",
+      "measurement_reference": "P18_G1_old_background_signed_dn.npy",
+      "measurement_file_sha256": "93b3796c853584247b22c086a3a8a075dd076b901859d03954ded2302a2b34eb"
+    },
+    "058": {
+      "id": "058",
+      "setup": "05_E27",
+      "raw": "data/05_E27/letter/058_E_P19_e060.raw",
+      "psf": [
+        "h0",
+        "h1"
+      ],
+      "background": "Cross6",
+      "status": "历史复用",
+      "note": "使用旧核与旧背景。不能按点位套用后续新核。",
+      "basis": "existing_PSF_position_replay_v1 / README_zh.txt",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "806383d2a1ffe4fc4e029911c9c57484d8228ae93933804e2b70a758f1b4f1ed",
+      "measurement_reference": "P19_G1_old_background_signed_dn.npy",
+      "measurement_file_sha256": "1312112c2109701ed583061ec21922343c5d9919dbd427100d886b1cc1573d6b"
+    },
+    "059": {
+      "id": "059",
+      "setup": "05_E27",
+      "raw": "data/05_E27/letter/059_E_P20_e060.raw",
+      "psf": [
+        "h0",
+        "h1"
+      ],
+      "background": "Cross6",
+      "status": "低信号对照",
+      "note": "使用旧核与旧背景。疑受熄屏影响，不当作黑场或几何验证。",
+      "basis": "existing_PSF_position_replay_v1 / README_zh.txt",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "44f0ede486be333aa074bab90c49192f2f112b2db69d60eb7306c4fd97933e45",
+      "measurement_reference": "P20_G1_old_background_signed_dn.npy",
+      "measurement_file_sha256": "225a6dd07199499c0ab521680a68ef4f469f5d28ed9b8274cb7dae8f85bf04f4"
+    },
+    "060": {
+      "id": "060",
+      "setup": "05_E27",
+      "raw": "data/05_E27/letter/060_E_P21_e060.raw",
+      "psf": [
+        "h0",
+        "h1"
+      ],
+      "background": "Cross6",
+      "status": "低信号对照",
+      "note": "使用旧核与旧背景。疑受熄屏影响，不当作黑场或几何验证。",
+      "basis": "existing_PSF_position_replay_v1 / README_zh.txt",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "14ad2ef400667026af901aa953c81ff4fe4be5f8a26cee391cf14353dc177e69",
+      "measurement_reference": "P21_G1_old_background_signed_dn.npy",
+      "measurement_file_sha256": "a70a44ae8a9166217403dd3e1aeed94f9c91db54874dc194326d11d709ef55cf"
+    },
+    "061": {
+      "id": "061",
+      "setup": "05_E27",
+      "raw": "data/05_E27/letter/061_E_P22_e060.raw",
+      "psf": [
+        "h0",
+        "h1"
+      ],
+      "background": "Cross6",
+      "status": "低信号对照",
+      "note": "使用旧核与旧背景。疑受熄屏影响，不当作黑场或几何验证。",
+      "basis": "existing_PSF_position_replay_v1 / README_zh.txt",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "379efa336cd7a058f3be03a5e8d965a72fa6647617cb2917a7f73798d804d5d9",
+      "measurement_reference": "P22_G1_old_background_signed_dn.npy",
+      "measurement_file_sha256": "25a0f91c6a25bd088568170d1078eebc23003e38a46afff9f7ad938ae522d7c9"
+    },
+    "062": {
+      "id": "062",
+      "setup": "05_E27",
+      "raw": "data/05_E27/letter/062_E_P23_e060.raw",
+      "psf": [
+        "h0",
+        "h1"
+      ],
+      "background": "Cross6",
+      "status": "低信号对照",
+      "note": "使用旧核与旧背景。疑受熄屏影响，不当作黑场或几何验证。",
+      "basis": "existing_PSF_position_replay_v1 / README_zh.txt",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "9a8fa59399dc06378ec9d77cbae40be31f62b36896c17f5e89d164b5e1db1e8b",
+      "measurement_reference": "P23_G1_old_background_signed_dn.npy",
+      "measurement_file_sha256": "22c9847832a3846d00c781e5ef21e2a42d1b95cfa0f9635e0610629e889b02b5"
+    },
+    "063": {
+      "id": "063",
+      "setup": "05_E27",
+      "raw": "data/05_E27/letter/063_E_P24_e060.raw",
+      "psf": [
+        "h0",
+        "h1"
+      ],
+      "background": "Cross6",
+      "status": "低信号对照",
+      "note": "使用旧核与旧背景。疑受熄屏影响，不当作黑场或几何验证。",
+      "basis": "existing_PSF_position_replay_v1 / README_zh.txt",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "79ab616258da75037f68445d56220d6f094e76856baacd4a7d7aeef84abbaf3d",
+      "measurement_reference": "P24_G1_old_background_signed_dn.npy",
+      "measurement_file_sha256": "a56473e632bc4602cbbfaa631370b3e529e8226799a672f00a9b8156a8957216"
+    },
+    "064": {
+      "id": "064",
+      "setup": "05_E27",
+      "raw": "data/05_E27/letter/064_E_P25_e060.raw",
+      "psf": [
+        "h0",
+        "h1"
+      ],
+      "background": "Cross6",
+      "status": "低信号对照",
+      "note": "使用旧核与旧背景。疑受熄屏影响，不当作黑场或几何验证。",
+      "basis": "existing_PSF_position_replay_v1 / README_zh.txt",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "fe5a13e2a00cc4d586ce3b608e0e2d937bc82e0d4e2f16edf5ad453ea96aebd1",
+      "measurement_reference": "P25_G1_old_background_signed_dn.npy",
+      "measurement_file_sha256": "84b08d8e16e681f8a05b857662b39456aeb64cdf5dee14f40df7008932694490"
+    },
+    "065": {
+      "id": "065",
+      "setup": "05_E27",
+      "raw": "data/05_E27/letter/065_E_P26_e060.raw",
+      "psf": [
+        "h0",
+        "h1"
+      ],
+      "background": "Cross6",
+      "status": "低信号对照",
+      "note": "使用旧核与旧背景。疑受熄屏影响，不当作黑场或几何验证。",
+      "basis": "existing_PSF_position_replay_v1 / README_zh.txt",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "2d3c22a71d07d9fe8216f9ac38ad8773ae5377143cb50e68b36416be9ee7305f",
+      "measurement_reference": "P26_G1_old_background_signed_dn.npy",
+      "measurement_file_sha256": "42ccf7656ba5534275cc3c1b8c44d2a46409c852cb219c80ead8cecd7381c9bb"
+    },
+    "066": {
+      "id": "066",
+      "setup": "05_E27",
+      "raw": "data/05_E27/letter/066_E_P27_e060.raw",
+      "psf": [
+        "h0",
+        "h1"
+      ],
+      "background": "Cross6",
+      "status": "低信号对照",
+      "note": "使用旧核与旧背景。疑受熄屏影响，不当作黑场或几何验证。",
+      "basis": "existing_PSF_position_replay_v1 / README_zh.txt",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "ed1d1a1396ece86db2c5e9904210ff42467c2b6092175dfda5ae58abbc23222f",
+      "measurement_reference": "P27_G1_old_background_signed_dn.npy",
+      "measurement_file_sha256": "813f2634277e1ce713e60d7f64570ddd275749c1144049e6faf3074d8a44171c"
+    },
+    "067": {
+      "id": "067",
+      "setup": "07_P14",
+      "raw": "data/07_P14/letter/067_E_P14_e030.raw",
+      "psf": [
+        "Flash14"
+      ],
+      "background": "E030",
+      "status": "同组标定与同档背景",
+      "note": "目标和黑屏均为码 30，核固定为同组码 60。",
+      "basis": "P14_E_exposure_comparison_v1 / matched_black",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 30,
+      "measurement_sha256_f64le": "a82b7774ad650c4bd283c09aac2961da1ade1f2f7ab5708939135082c37afff9",
+      "measurement_reference": "measurement_G1_signed_DN.npy",
+      "measurement_file_sha256": "89731dff3bf1dc2e148695283ffa702638833f938169e77097eeeeff526f4fb8"
+    },
+    "068": {
+      "id": "068",
+      "setup": "07_P14",
+      "raw": "data/07_P14/letter/068_E_P14_e040.raw",
+      "psf": [
+        "Flash14"
+      ],
+      "background": "E040",
+      "status": "同组标定与同档背景",
+      "note": "目标和黑屏均为码 40，核固定为同组码 60。",
+      "basis": "P14_E_exposure_comparison_v1 / matched_black",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 40,
+      "measurement_sha256_f64le": "c944770e5cf6f3e89c62161021a27b98dc50bab9f1feebe6c53e36326082590b",
+      "measurement_reference": "measurement_G1_signed_DN.npy",
+      "measurement_file_sha256": "b769b982889720eb6897991859d3ae9e779fb2faf7a1f38800ca278233ee01cf"
+    },
+    "069": {
+      "id": "069",
+      "setup": "07_P14",
+      "raw": "data/07_P14/letter/069_E_P14_e045.raw",
+      "psf": [
+        "Flash14"
+      ],
+      "background": "E045",
+      "status": "同组标定与同档背景",
+      "note": "目标和黑屏均为码 45，核固定为同组码 60。",
+      "basis": "P14_E_exposure_comparison_v1 / matched_black",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 45,
+      "measurement_sha256_f64le": "9e59adbdba28a80d918a7a7e22ea823ece729d694e585109b7373a9819999eac",
+      "measurement_reference": "measurement_G1_signed_DN.npy",
+      "measurement_file_sha256": "179c6e5bdc2a663203d93f1741dd369969b53208fc8d11cec3634b83ef70913d"
+    },
+    "070": {
+      "id": "070",
+      "setup": "07_P14",
+      "raw": "data/07_P14/letter/070_E_P14_e060.raw",
+      "psf": [
+        "Flash14"
+      ],
+      "background": "E060",
+      "status": "同组标定与同档背景",
+      "note": "目标和黑屏均为码 60，核固定为同组码 60。",
+      "basis": "P14_E_exposure_comparison_v1 / matched_black",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "9f43a09a69693bc06a76ab4a130f9cb7f3ffcbecc2c8db6dcb7e9df101686312",
+      "measurement_reference": "measurement_G1_signed_DN.npy",
+      "measurement_file_sha256": "35c6fc465f783dfd7c3d82571005a0a01833c88b369f849a80bee404c230a553"
+    },
+    "071": {
+      "id": "071",
+      "setup": "07_P14",
+      "raw": "data/07_P14/letter/071_E_P14_e090.raw",
+      "psf": [
+        "Flash14"
+      ],
+      "background": "E090",
+      "status": "同组标定与同档背景",
+      "note": "目标和黑屏均为码 90，核固定为同组码 60。",
+      "basis": "P14_E_exposure_comparison_v1 / matched_black",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 90,
+      "measurement_sha256_f64le": "1f2d4fd286c4d82710bf68c79a94fd636cadde282825acbf4499ce19d0c57065",
+      "measurement_reference": "measurement_G1_signed_DN.npy",
+      "measurement_file_sha256": "0c70f82247f694f71e9068841b814cf50442c909da0d1137f3ef2265dc423e10"
+    },
+    "072": {
+      "id": "072",
+      "setup": "07_P14",
+      "raw": "data/07_P14/letter/072_E_P14_e120.raw",
+      "psf": [
+        "Flash14"
+      ],
+      "background": "E120",
+      "status": "同组标定与同档背景",
+      "note": "目标和黑屏均为码 120，核固定为同组码 60。",
+      "basis": "P14_E_exposure_comparison_v1 / matched_black",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 120,
+      "measurement_sha256_f64le": "ff10cf1bef3944dc16f63bc566692882af184e28385d9d4e2b62f234a1b51c34",
+      "measurement_reference": "measurement_G1_signed_DN.npy",
+      "measurement_file_sha256": "dfb6508099fb38b6c0196cf0456e155fc0db59ddade907c5ebdd767d150f6498"
+    },
+    "073": {
+      "id": "073",
+      "setup": "09_Rect45",
+      "raw": "data/09_Rect45/letter/073_E_rect_e045.raw",
+      "psf": [
+        "Rect45"
+      ],
+      "background": null,
+      "status": "未扣背景",
+      "note": "点源直接归一化，场景直接取 G1，均未扣背景。临时核。",
+      "basis": "PSF_METADATA.json · SESSION_PLAN.json",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 45,
+      "measurement_sha256_f64le": "2ddcc752903e0e135e012b5716d33cc74e13f963cacb3cca8d51a56413874a83",
+      "measurement_reference": "measurement_G1_DN.npy",
+      "measurement_file_sha256": "b394318e7137d835ee0cd97557261cfea55eae499acea734401b9cf95bac33a0"
+    },
+    "074": {
+      "id": "074",
+      "setup": "10_RectV4",
+      "raw": "data/10_RectV4/letter/074_E_tablet_160mm_e060.raw",
+      "psf": [
+        "RectV4"
+      ],
+      "background": "V4E",
+      "status": "同组标定与同档背景",
+      "note": "第 13 帧平板 E 单独扣第 14 帧黑屏，约 160 mm。",
+      "basis": "tablet_E_160mm / 验证结论",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "3d3f6188af1cd1fa468438f18003d014d8a4c389f22f00c73e3cdb3255b70300",
+      "measurement_reference": "measurement_G1_signed_DN.npy",
+      "measurement_file_sha256": "bb5b6db72ebbb1d0a6e88b303ccb1433957f824203cc7411a508ed15340bcf77"
+    },
+    "075": {
+      "id": "075",
+      "setup": "03_Tablet",
+      "raw": "data/03_Tablet/shape/075_shape_A_e060.raw",
+      "psf": [
+        "h1",
+        "h0"
+      ],
+      "background": "Tablet5",
+      "status": "历史复用",
+      "note": "沿用 h1、h0 及 历史平板 B1–B5 的平均黑屏。非同期。",
+      "basis": "本批报告与 frozen 历史黑屏",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "5ca269af2067dec23a45f5199f8d20bdf1efad095ceb1d31f81b5ce5379f579e",
+      "measurement_reference": "A_G1_signed_dn.npy",
+      "measurement_file_sha256": "3f368b8d53cd11fb4bbd9b66ac3dbf93d4fae824ebff15de866d8f6aadf9a930"
+    },
+    "076": {
+      "id": "076",
+      "setup": "03_Tablet",
+      "raw": "data/03_Tablet/shape/076_shape_B_e060.raw",
+      "psf": [
+        "h1",
+        "h0"
+      ],
+      "background": "Tablet5",
+      "status": "历史复用",
+      "note": "沿用 h1、h0 及 历史平板 B1–B5 的平均黑屏。非同期。",
+      "basis": "本批报告与 frozen 历史黑屏",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "099b94b021e7b172e258684cbe9e2de931ed7752185b28d9c414d0a4221a5226",
+      "measurement_reference": "B_G1_signed_dn.npy",
+      "measurement_file_sha256": "51e72a79bb82778cec5a6353747fc6fe179da54200fb6e1573eecbab603aadb4"
+    },
+    "077": {
+      "id": "077",
+      "setup": "03_Tablet",
+      "raw": "data/03_Tablet/shape/077_shape_C_e060.raw",
+      "psf": [
+        "h1",
+        "h0"
+      ],
+      "background": "Tablet5",
+      "status": "历史复用",
+      "note": "沿用 h1、h0 及 历史平板 B1–B5 的平均黑屏。非同期。",
+      "basis": "本批报告与 frozen 历史黑屏",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "481693ea8b232b0909e7ea1639196fa996bdd706c724e1a84f6d6b25821cb5a8",
+      "measurement_reference": "C_G1_signed_dn.npy",
+      "measurement_file_sha256": "3c7debb2ec5615ba01b760bd3883238bc5a21af6a88aa9d282c3f1844d3af1ba"
+    },
+    "078": {
+      "id": "078",
+      "setup": "03_Tablet",
+      "raw": "data/03_Tablet/shape/078_shape_A1_e060.raw",
+      "psf": [
+        "h1",
+        "h0"
+      ],
+      "background": "Tablet5",
+      "status": "历史复用",
+      "note": "沿用 h1、h0 及 历史平板 B1–B5 的平均黑屏。非同期。",
+      "basis": "本批报告与 frozen 历史黑屏",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "2d4b6b1e713deb3adba4e119f1dada3cbe894330fdd21ea4ddba537a61687ee3",
+      "measurement_reference": "A1_G1_signed_dn.npy",
+      "measurement_file_sha256": "e5c426d509ecb1393c525414b64d3de32e19fb9a70085d139ddb4d58983bf116"
+    },
+    "079": {
+      "id": "079",
+      "setup": "03_Tablet",
+      "raw": "data/03_Tablet/shape/079_shape_A2_e060.raw",
+      "psf": [
+        "h1",
+        "h0"
+      ],
+      "background": "Tablet5",
+      "status": "历史复用",
+      "note": "沿用 h1、h0 及 历史平板 B1–B5 的平均黑屏。非同期。",
+      "basis": "本批报告与 frozen 历史黑屏",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "ffdab41ab36325d847a7d92be5ddb053322fe3d40ca52140f2a1731119685de9",
+      "measurement_reference": "A2_G1_signed_dn.npy",
+      "measurement_file_sha256": "f8ff81cfac56eabd794ba3400181327f2e119bd292849bdcfdc903c297a31fd3"
+    },
+    "080": {
+      "id": "080",
+      "setup": "03_Tablet",
+      "raw": "data/03_Tablet/shape/080_shape_B1_e060.raw",
+      "psf": [
+        "h1",
+        "h0"
+      ],
+      "background": "Tablet5",
+      "status": "历史复用",
+      "note": "沿用 h1、h0 及 历史平板 B1–B5 的平均黑屏。非同期。",
+      "basis": "本批报告与 frozen 历史黑屏",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "7c16d8410c0ac825a3fdb38792fae28a56265c4cc76be70335bbb34e219c522a",
+      "measurement_reference": "B1_G1_signed_dn.npy",
+      "measurement_file_sha256": "d7c2df155525125b9bfd5196815126f65c7276923552fa383cb1a2b2e3a2a1bc"
+    },
+    "081": {
+      "id": "081",
+      "setup": "03_Tablet",
+      "raw": "data/03_Tablet/shape/081_shape_B2_e060.raw",
+      "psf": [
+        "h1",
+        "h0"
+      ],
+      "background": "Tablet5",
+      "status": "历史复用",
+      "note": "沿用 h1、h0 及 历史平板 B1–B5 的平均黑屏。非同期。",
+      "basis": "本批报告与 frozen 历史黑屏",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "2641e6be28af3144621c22e5fc425fcc0d566459c4840a125e03ed3ba795db58",
+      "measurement_reference": "B2_G1_signed_dn.npy",
+      "measurement_file_sha256": "940e2096fec8745b93fd200b7935e68499c3bb96c59b845f0f42e2cbed9395ff"
+    },
+    "082": {
+      "id": "082",
+      "setup": "03_Tablet",
+      "raw": "data/03_Tablet/shape/082_shape_B3_e060.raw",
+      "psf": [
+        "h1",
+        "h0"
+      ],
+      "background": "Tablet5",
+      "status": "历史复用",
+      "note": "沿用 h1、h0 及 历史平板 B1–B5 的平均黑屏。非同期。",
+      "basis": "本批报告与 frozen 历史黑屏",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "94b9d14a5d0e8efcd5848f6d3bbff6d4bfbceaa771fe753af5d7ba08de99c932",
+      "measurement_reference": "B3_G1_signed_dn.npy",
+      "measurement_file_sha256": "ea625850d1d19068e8fef47620193b3d16ef5e36b8455cddde3522a9de17277b"
+    },
+    "083": {
+      "id": "083",
+      "setup": "03_Tablet",
+      "raw": "data/03_Tablet/shape/083_shape_C1_e060.raw",
+      "psf": [
+        "h1",
+        "h0"
+      ],
+      "background": "Tablet5",
+      "status": "历史复用",
+      "note": "沿用 h1、h0 及 历史平板 B1–B5 的平均黑屏。非同期。",
+      "basis": "本批报告与 frozen 历史黑屏",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "afbc4b8e58be8a4a17d42393e89b23e2d50d1a061e21f38ecad4f674f55a2102",
+      "measurement_reference": "C1_G1_signed_dn.npy",
+      "measurement_file_sha256": "efc474f9b151bc1680cea8f55b28b6eb589b420d4e63b7d1cb6c90a1962a5275"
+    },
+    "084": {
+      "id": "084",
+      "setup": "03_Tablet",
+      "raw": "data/03_Tablet/shape/084_shape_C2_e060.raw",
+      "psf": [
+        "h1",
+        "h0"
+      ],
+      "background": "Tablet5",
+      "status": "历史复用",
+      "note": "沿用 h1、h0 及 历史平板 B1–B5 的平均黑屏。非同期。",
+      "basis": "本批报告与 frozen 历史黑屏",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "3e4d4903e77097cb46499cb8fd55bf8ca0291786d339205b8cb4e6510e864429",
+      "measurement_reference": "C2_G1_signed_dn.npy",
+      "measurement_file_sha256": "f670871afb92f9c41fd72358da601ffc468f982153afe03af9f2ca955e6ab859"
+    },
+    "085": {
+      "id": "085",
+      "setup": "03_Tablet",
+      "raw": "data/03_Tablet/shape/085_shape_A1_e120.raw",
+      "psf": [
+        "h1",
+        "h0"
+      ],
+      "background": "Tablet5",
+      "status": "曝光失配",
+      "note": "实际曝光码 120。历史 PSF 与黑屏均为码 60，原计算未缩放。",
+      "basis": "A1_exposure_reconstruction / REPORT_zh.md",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 120,
+      "measurement_sha256_f64le": "f786991a12c2a3736b067a976903591026bdc398830c18ae81d724b988ab710f",
+      "measurement_reference": "E120_G1_signed_dn.npy",
+      "measurement_file_sha256": "e618180444260b3841fbaf5c841188356cbf03e12b20f67f8241874ce261129d"
+    },
+    "086": {
+      "id": "086",
+      "setup": "03_Tablet",
+      "raw": "data/03_Tablet/shape/086_shape_A2_e240.raw",
+      "psf": [
+        "h1",
+        "h0"
+      ],
+      "background": "Tablet5",
+      "status": "曝光失配",
+      "note": "实际曝光码 240。历史 PSF 与黑屏均为码 60，原计算未缩放。",
+      "basis": "A1_exposure_reconstruction / REPORT_zh.md",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 240,
+      "measurement_sha256_f64le": "3630fdd6f23199b66e00e707f68f1c6214b94893adcde458302668dfb2d6f3b7",
+      "measurement_reference": "E240_G1_signed_dn.npy",
+      "measurement_file_sha256": "33f5aa00868c2ebda63657dd5fd6b84046c6d8ce0f02d02f84abd6d8a20b76bd"
+    },
+    "087": {
+      "id": "087",
+      "setup": "03_Tablet",
+      "raw": "data/03_Tablet/shape/087_shape_A2_e320.raw",
+      "psf": [
+        "h1",
+        "h0"
+      ],
+      "background": "Tablet5",
+      "status": "曝光失配",
+      "note": "实际曝光码 320。历史 PSF 与黑屏均为码 60，原计算未缩放。",
+      "basis": "A1_exposure_reconstruction / REPORT_zh.md",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 320,
+      "measurement_sha256_f64le": "e50548ca1241c5ba91a35b4380dd752d5bddb163fd746fbfe226b453a4480c84",
+      "measurement_reference": "E320_G1_signed_dn.npy",
+      "measurement_file_sha256": "3efd1896c0e56bd00e9332af28df23338b792adf403bcddfbb75eb3757f457ea"
+    },
+    "088": {
+      "id": "088",
+      "setup": "04_A2_unmatched",
+      "raw": "data/04_A2_unmatched/shape/088_digit8_A2_e060.raw",
+      "psf": [],
+      "background": null,
+      "status": "未标定",
+      "note": "只做单帧验证，未找到配套 PSF 或背景。",
+      "basis": "single_frame_result.json",
+      "companion": [],
+      "kind": "unmatched",
+      "exposure": 60
+    },
+    "089": {
+      "id": "089",
+      "setup": "06_PSF27",
+      "raw": "data/06_PSF27/shape/089_digit8_depth_e060.raw",
+      "psf": [
+        "P09",
+        "P10",
+        "P27"
+      ],
+      "background": "Black_P27",
+      "status": "借用黑屏",
+      "note": "第 84 帧借用 P27 第 83 帧黑屏。三平面核除以各自代数和，另有全 27 核字典。存储槽 P01 不代表匹配点位。",
+      "basis": "reconstruct_three_planes.py · reconstruct_dictionary27.py",
+      "companion": [],
+      "dictionary": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P15",
+        "P16",
+        "P17",
+        "P18",
+        "P19",
+        "P20",
+        "P21",
+        "P22",
+        "P23",
+        "P24",
+        "P25",
+        "P26",
+        "P27"
+      ],
+      "normalize": "signed_sum1",
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "998186aec4c084516a090ed35dbf5c9dda4890c9d0e3c5558478d0e0433670cd",
+      "measurement_reference": "measurement_G1_signed_DN.npy",
+      "measurement_file_sha256": "58bb651f24ae78c39b7a237dc9266f984c181ca41b4da9a6c46de4aa8da7f17d"
+    },
+    "090": {
+      "id": "090",
+      "setup": "08_House",
+      "raw": "data/08_House/shape/090_house_like_e045.raw",
+      "psf": [
+        "Flash14"
+      ],
+      "background": null,
+      "status": "旧核无背景",
+      "note": "借用 第 07 组 P14 核，光路未复核。保留环境光，不能借用 E 的黑屏。",
+      "basis": "T0045 / protocol.json",
+      "companion": [],
+      "kind": "measurement",
+      "exposure": 45,
+      "measurement_sha256_f64le": "9a19abbb7ff4420a36276b7c8eeb8cdd79e8636d9f5bf0364e9e52f15e3a6643",
+      "measurement_reference": "measurement_G1_DN.npy",
+      "measurement_file_sha256": "dabf8bcf8d6a59aa257ccbd925c9a2944d552d953abb78349d427c4eeb3b1570"
+    },
+    "091": {
+      "id": "091",
+      "setup": "11_V3",
+      "raw": "data/11_V3/shape/091_pattern_v3_e020.raw",
+      "psf": [
+        "V3"
+      ],
+      "background": "V3_scene",
+      "status": "同组标定与同档背景",
+      "note": "两帧图案均值减本组两帧背景均值。同档核。",
+      "basis": "pattern_reconstruction_v3 / reconstruct.py 与传感器回读",
+      "companion": [
+        "data/11_V3/companion/pair_091_e020_f662.raw"
+      ],
+      "kind": "measurement",
+      "exposure": 20,
+      "measurement_sha256_f64le": "193d4b838ea90421e6a818ca730c498feece9310ff83e982d293b252d0602b0a",
+      "measurement_reference": "measurement_signed_DN.npy",
+      "measurement_file_sha256": "741737f3b0e7533c92b8e1e5e76f40b26f99216c9e776009c96add1c7b36afb1"
+    },
+    "092": {
+      "id": "092",
+      "setup": "11_V3",
+      "raw": "data/11_V3/shape/092_pattern_v3b_e010.raw",
+      "psf": [
+        "V3"
+      ],
+      "background": "V3b_scene",
+      "status": "跨曝光复用",
+      "note": "两帧图案均值减本组两帧背景均值。沿用码 20 核，精选帧有 2 个满值像素。",
+      "basis": "pattern_reconstruction_v3b / reconstruct.py 与传感器回读",
+      "companion": [
+        "data/11_V3/companion/pair_092_e010_f004.raw"
+      ],
+      "kind": "measurement",
+      "exposure": 10,
+      "measurement_sha256_f64le": "3bfd483adf8dd2248aa0d610f40c3ac406adfa3d29dcaab0e30ed70a6b79a14c",
+      "measurement_reference": "measurement_signed_DN.npy",
+      "measurement_file_sha256": "c1dd94134399492b86ab2abfdb735546d9bc9f4c517817b0a3f9da524d23efd9"
+    },
+    "093": {
+      "id": "093",
+      "setup": "11_V3",
+      "raw": "data/11_V3/shape/093_pattern_v3c_e060.raw",
+      "psf": [
+        "V3"
+      ],
+      "background": "V3c_scene",
+      "status": "跨曝光复用",
+      "note": "两帧图案均值减本组两帧背景均值。沿用码 20 核。回读码 60，纠正旧报告的 10。",
+      "basis": "pattern_reconstruction_v3c / reconstruct.py 与传感器回读",
+      "companion": [
+        "data/11_V3/companion/pair_093_e060_f014.raw"
+      ],
+      "kind": "measurement",
+      "exposure": 60,
+      "measurement_sha256_f64le": "a181ed4a02cb78e0ae1dc8dd3a7a144321895eb02f6e2e610a55287facbafc37",
+      "measurement_reference": "measurement_signed_DN.npy",
+      "measurement_file_sha256": "d66e879adb5eab9c285c6fb75ceb0c41a50b61d9d85c716a763c48dcb9078024"
+    },
+    "094": {
+      "id": "094",
+      "setup": "12_V3d_shift",
+      "raw": "data/12_V3d_shift/shape/094_pattern_v3d_e080.raw",
+      "psf": [
+        "V3"
+      ],
+      "background": "V3d_scene",
+      "status": "调位待复核",
+      "note": "两帧图案均值减本组两帧背景均值。回读码 80，纠正旧报告的 10。调位后借用 v3 核，光路待复核。",
+      "basis": "pattern_reconstruction_v3d / reconstruct.py 与传感器回读",
+      "companion": [
+        "data/12_V3d_shift/companion/pair_094_e080_f273.raw"
+      ],
+      "kind": "measurement",
+      "exposure": 80,
+      "measurement_sha256_f64le": "402c6b172b32b9c484b1bc2dd0b211e8e9c369a3f190eef25f2a1ad35b5a85d4",
+      "measurement_reference": "measurement_signed_DN.npy",
+      "measurement_file_sha256": "6597ae3121874ce2946b7240f58245b8f5019274f409926dca6f2b49c2c06563"
+    }
+  }
+}

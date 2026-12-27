@@ -1,0 +1,11 @@
+MathWorks MATLAB 26.2.0.3468271 (R2026b) Update 2 (GLNXA64)
+Simulated E: 31.5048477472 dB PSNR, 0.991666666667 IoU, 600 iterations
+Simulated point: 200 iterations, impulse response relative error 0
+Measured point: 400 iterations, centered peak row 41 col 51
+Measured E: 4700 iterations, 0 before current segment
+Relative gradient mapping: 4.27178364262e-08 (independent 4.27178364286e-08)
+Relative primal-dual gap: 8.54001346012e-08 (independent 8.5400134589e-08)
+Certificate tolerance: 1e-07
+Relative residual: 0.0531873096451
+Residual RMS DN: 1.32268135481
+Direct convolution sample check: 2.14055431348e-16

@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please credit DiffuserCam-public contributors and cite the release you used. If using the external DLMD calibration, also cite Monakhova et al. (2019)."
+type: software
+title: "DiffuserCam-public: Lensless imaging with an ESP32-CAM"
+version: "1.0.0"
+authors:
+  - name: "DiffuserCam-public contributors"
+keywords:
+  - lensless imaging
+  - point spread function
+  - MATLAB
+  - ESP32-CAM

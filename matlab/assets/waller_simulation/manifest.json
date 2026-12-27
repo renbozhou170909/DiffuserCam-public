@@ -1,0 +1,15 @@
+{
+  "dataset": "DiffuserCam Lensless Mirflickr Dataset",
+  "dataset_url": "https://waller-lab.github.io/LenslessLearning/dataset.html",
+  "psf": {
+    "file": "psf/psf.png",
+    "sha256": "c050eb7652505a44e751a6035381b952245d2714fb5c89e60da665831cabaed2",
+    "bytes": 726382
+  },
+  "e_target": {
+    "file": "groundtruth/e_target.png",
+    "sha256": "8f71b3e2a39880e8a8a2989dc11933ceb214a853d293c19a164817923c8f7b4e",
+    "bytes": 7531,
+    "source": "Author-provided E test chart"
+  }
+}

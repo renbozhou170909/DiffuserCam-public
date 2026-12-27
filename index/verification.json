@@ -1,0 +1,32 @@
+{
+  "verified_frames": 94,
+  "categories": {
+    "01_Point": 35,
+    "02_Letters": 39,
+    "03_Shapes": 20
+  },
+  "auxiliary_frames": {
+    "background/psf": 52,
+    "calibration": 23,
+    "background/scene": 20,
+    "companion": 4
+  },
+  "total_raw": 193,
+  "duplicate_payloads": 0,
+  "groups": 12,
+  "psfs_recomputed": 34,
+  "matched_point_positions": 27,
+  "signed_psfs": 30,
+  "normalized_psfs": 4,
+  "measurements_verified": 59,
+  "no_psf": [
+    "088"
+  ],
+  "no_background": [
+    "033",
+    "073",
+    "088",
+    "090"
+  ],
+  "path_aliases": 386
+}

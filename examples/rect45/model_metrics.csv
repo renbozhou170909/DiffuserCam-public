@@ -1,0 +1,2 @@
+psnr_db,rmse,shape_iou_at_0_5,relative_residual,converged,iterations,relative_gradient_mapping,relative_primal_dual_gap,direct_prediction_relative_error
+31.5048477,0.0265924048,0.991666667,0.0199611245,1,600,1.10602671e-08,4.92628724e-13,1.00799372e-15

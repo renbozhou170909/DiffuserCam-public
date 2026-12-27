@@ -1,0 +1,8 @@
+# Raw measurements, frame metadata and driver manifests are verified byte for byte.
+* -text
+*.raw binary
+*.npy binary
+*.bin binary
+*.png binary
+reference/** linguist-vendored
+firmware/Raw8Probe/src/rawcam/raw8_reference/** linguist-vendored

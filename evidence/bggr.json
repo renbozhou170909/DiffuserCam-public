@@ -1,0 +1,168 @@
+{
+  "subplane_order_yx": [
+    "00",
+    "01",
+    "10",
+    "11"
+  ],
+  "controls_match": true,
+  "layouts_match": true,
+  "responses": {
+    "red": {
+      "dark_subtracted_mean_dn": [
+        0.0,
+        5.761822916666667,
+        5.771458333333333,
+        61.61286979166667
+      ],
+      "normalized_response": [
+        0.0,
+        0.07877127219206559,
+        0.07890297185249547,
+        0.842325755955439
+      ],
+      "normalized_frame_std": [
+        0.0,
+        9.183228884144384e-05,
+        0.00011731800587552743,
+        0.00020915029471701985
+      ]
+    },
+    "green": {
+      "dark_subtracted_mean_dn": [
+        0.0,
+        87.35002604166667,
+        87.38045833333334,
+        1.6662291666666667
+      ],
+      "normalized_response": [
+        0.0,
+        0.49512071481825093,
+        0.4952930353685435,
+        0.009586249813205558
+      ],
+      "normalized_frame_std": [
+        0.0,
+        0.0027656916453938363,
+        0.0027736386201715757,
+        0.005539330265565314
+      ]
+    },
+    "blue": {
+      "dark_subtracted_mean_dn": [
+        57.333890624999995,
+        10.231260416666666,
+        10.238223958333332,
+        0.0
+      ],
+      "normalized_response": [
+        0.7368829215561581,
+        0.13151314362620609,
+        0.13160393481763577,
+        0.0
+      ],
+      "normalized_frame_std": [
+        0.0008863850614949098,
+        0.00041994319125360224,
+        0.00046644187024132144,
+        0.0
+      ]
+    }
+  },
+  "candidate_tests": [
+    {
+      "pattern": "RGGB",
+      "dominance_ratios": {
+        "red_R_over_other_max": 0.0,
+        "blue_B_over_other_max": 0.0,
+        "green_G_min_over_RB_max": 51.64905197193968
+      },
+      "all_three_colors_support": false
+    },
+    {
+      "pattern": "BGGR",
+      "dominance_ratios": {
+        "red_R_over_other_max": 10.675462991813772,
+        "blue_B_over_other_max": 5.599246881008995,
+        "green_G_min_over_RB_max": 51.64905197193968
+      },
+      "all_three_colors_support": true
+    },
+    {
+      "pattern": "GRBG",
+      "dominance_ratios": {
+        "red_R_over_other_max": 0.0935163998430944,
+        "blue_B_over_other_max": 0.1785954470755178,
+        "green_G_min_over_RB_max": 0.0
+      },
+      "all_three_colors_support": false
+    },
+    {
+      "pattern": "GBRG",
+      "dominance_ratios": {
+        "red_R_over_other_max": 0.09367275225129126,
+        "blue_B_over_other_max": 0.17847223728360412,
+        "green_G_min_over_RB_max": 0.0
+      },
+      "all_three_colors_support": false
+    }
+  ],
+  "warnings": [],
+  "empirical_candidate": "BGGR",
+  "bayer_verified_by_this_test": true,
+  "interpretation": "A positive test requires known RGB physical targets, a matched dark, repeated samples, fixed controls and independent geometry; sensor provenance still depends on firmware/register evidence.",
+  "suitable_for_psf_calibration": "requires additional dark/stability/response assessment",
+  "reference_config": {
+    "mac": "camera-01",
+    "camera": "OV2640",
+    "firmware": "ov2640-classic-raw8-experiment-v2",
+    "camera_driver_commit": "f37e65608f709bd94846dee01d947f02ae07c0b0+local-raw8",
+    "sensor_reference_commit": "3ae2756e21c5f85ed8d9809100ab02d079347a79",
+    "width": 800,
+    "height": 640,
+    "row_stride_bytes": 800,
+    "xclk_hz": 20000000,
+    "gain_readback_register": 0,
+    "registers_bank_address": {
+      "0x0100": 0,
+      "0x0103": 15,
+      "0x0104": 0,
+      "0x010a": 38,
+      "0x010b": 66,
+      "0x010c": 60,
+      "0x0110": 10,
+      "0x0111": 7,
+      "0x0112": 0,
+      "0x0113": 224,
+      "0x0114": 72,
+      "0x0117": 17,
+      "0x0118": 117,
+      "0x0119": 1,
+      "0x011a": 151,
+      "0x0132": 54,
+      "0x0145": 0,
+      "0x0005": 0,
+      "0x0050": 0,
+      "0x0051": 144,
+      "0x0052": 44,
+      "0x0053": 0,
+      "0x0054": 0,
+      "0x0055": 136,
+      "0x005a": 200,
+      "0x005b": 160,
+      "0x005c": 0,
+      "0x0086": 61,
+      "0x0087": 16,
+      "0x00c0": 200,
+      "0x00c1": 150,
+      "0x00c2": 76,
+      "0x00c3": 209,
+      "0x00c7": 16,
+      "0x00d3": 3,
+      "0x00da": 4,
+      "0x00e0": 0
+    },
+    "hmirror_register_bit": 0,
+    "vflip_register_bit": 0
+  }
+}

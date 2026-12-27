@@ -1,0 +1,23 @@
+{
+  "geometry": {
+    "width": 800,
+    "height": 640,
+    "row_stride_bytes": 800,
+    "format": "BGGR RAW8"
+  },
+  "scene": {
+    "file": "../../../data/09_Rect45/letter/073_E_rect_e045.raw",
+    "sha256": "88730aba01945642e19337fa5d74f788eee69e8c81f4a9c7596b0b4c26f2dc3a",
+    "frame_id": 3
+  },
+  "point": {
+    "file": "../../../data/09_Rect45/point/033_rect_e045.raw",
+    "sha256": "dba2e70af6f1835ae2b759576e3eac29298d6dae4f25eb1661ddd78b741dbeb3",
+    "frame_id": 2
+  },
+  "exposure_code": 45,
+  "gain_index": 0,
+  "bayer_empirically_verified": false,
+  "background_removed": false,
+  "background_note": "No acquisition-matched dark frame. Use the archived BGGR reference indexing and retain all raw G1 offsets."
+}

@@ -1,0 +1,528 @@
+--- upstream/driver/include/esp_camera.h
++++ local/driver/include/esp_camera.h
+@@ -11,6 +11,10 @@
+ // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
++/* Modified by DiffuserCam-public. Removed the image conversion dependency.
++ * Source: esp32-camera/driver/include/esp_camera.h
++ * Revision: f37e65608f709bd94846dee01d947f02ae07c0b0
++ */
+ /*
+  * Example Use
+  *
+@@ -281,5 +285,5 @@
+ }
+ #endif
+ 
+-#include "img_converters.h"
+-
++/* Conversion API intentionally excluded: byte-preserving experiment only. */
++
+--- upstream/driver/esp_camera.c
++++ local/driver/esp_camera.c
+@@ -11,6 +11,10 @@
+ // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
++/* Modified by DiffuserCam-public. Added OV2640 RAW8 initialization, geometry and capture timeout.
++ * Source: esp32-camera/driver/esp_camera.c
++ * Revision: f37e65608f709bd94846dee01d947f02ae07c0b0
++ */
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+@@ -22,63 +26,64 @@
+ #include "esp_system.h"
+ #include "nvs_flash.h"
+ #include "nvs.h"
+-#include "sensor.h"
+-#include "sccb.h"
+-#include "cam_hal.h"
+-#include "esp_camera.h"
+-#include "xclk.h"
++#include "include/sensor.h"
++#include "include/raw8_port.h"
++#include "include/sccb.h"
++#include "include/cam_hal.h"
++#include "include/esp_camera.h"
++#include "include/xclk.h"
+ #if CONFIG_OV2640_SUPPORT
+-#include "ov2640.h"
+-#endif
+-#if CONFIG_OV7725_SUPPORT
++#include "include/ov2640.h"
++#endif
++#if 0
+ #include "ov7725.h"
+ #endif
+-#if CONFIG_OV3660_SUPPORT
++#if 0
+ #include "ov3660.h"
+ #endif
+-#if CONFIG_OV3640_SUPPORT
++#if 0
+ #include "ov3640.h"
+ #endif
+-#if CONFIG_OV5640_SUPPORT
++#if 0
+ #include "ov5640.h"
+ #endif
+-#if CONFIG_NT99141_SUPPORT
++#if 0
+ #include "nt99141.h"
+ #endif
+-#if CONFIG_OV7670_SUPPORT
++#if 0
+ #include "ov7670.h"
+ #endif
+-#if CONFIG_GC2145_SUPPORT
++#if 0
+ #include "gc2145.h"
+ #endif
+-#if CONFIG_GC032A_SUPPORT
++#if 0
+ #include "gc032a.h"
+ #endif
+-#if CONFIG_GC0308_SUPPORT
++#if 0
+ #include "gc0308.h"
+ #endif
+-#if CONFIG_BF3005_SUPPORT
++#if 0
+ #include "bf3005.h"
+ #endif
+-#if CONFIG_BF20A6_SUPPORT
++#if 0
+ #include "bf20a6.h"
+ #endif
+-#if CONFIG_SC101IOT_SUPPORT
++#if 0
+ #include "sc101iot.h"
+ #endif
+-#if CONFIG_SC030IOT_SUPPORT
++#if 0
+ #include "sc030iot.h"
+ #endif
+-#if CONFIG_SC031GS_SUPPORT
++#if 0
+ #include "sc031gs.h"
+ #endif
+-#if CONFIG_MEGA_CCM_SUPPORT
++#if 0
+ #include "mega_ccm.h"
+ #endif
+-#if CONFIG_HM1055_SUPPORT
++#if 0
+ #include "hm1055.h"
+ #endif
+-#if CONFIG_HM0360_SUPPORT
++#if 0
+ #include "hm0360.h"
+ #endif
+ 
+@@ -114,58 +119,58 @@
+ } sensor_func_t;
+ 
+ static const sensor_func_t g_sensors[] = {
+-#if CONFIG_OV7725_SUPPORT
++#if 0
+     {esp32_camera_ov7725_detect, esp32_camera_ov7725_init},
+ #endif
+-#if CONFIG_OV7670_SUPPORT
++#if 0
+     {esp32_camera_ov7670_detect, esp32_camera_ov7670_init},
+ #endif
+ #if CONFIG_OV2640_SUPPORT
+     {esp32_camera_ov2640_detect, esp32_camera_ov2640_init},
+ #endif
+-#if CONFIG_OV3640_SUPPORT
++#if 0
+     {esp32_camera_ov3640_detect, esp32_camera_ov3640_init},
+ #endif
+-#if CONFIG_OV3660_SUPPORT
++#if 0
+     {esp32_camera_ov3660_detect, esp32_camera_ov3660_init},
+ #endif
+-#if CONFIG_OV5640_SUPPORT
++#if 0
+     {esp32_camera_ov5640_detect, esp32_camera_ov5640_init},
+ #endif
+-#if CONFIG_NT99141_SUPPORT
++#if 0
+     {esp32_camera_nt99141_detect, esp32_camera_nt99141_init},
+ #endif
+-#if CONFIG_GC2145_SUPPORT
++#if 0
+     {esp32_camera_gc2145_detect, esp32_camera_gc2145_init},
+ #endif
+-#if CONFIG_GC032A_SUPPORT
++#if 0
+     {esp32_camera_gc032a_detect, esp32_camera_gc032a_init},
+ #endif
+-#if CONFIG_GC0308_SUPPORT
++#if 0
+     {esp32_camera_gc0308_detect, esp32_camera_gc0308_init},
+ #endif
+-#if CONFIG_BF3005_SUPPORT
++#if 0
+     {esp32_camera_bf3005_detect, esp32_camera_bf3005_init},
+ #endif
+-#if CONFIG_BF20A6_SUPPORT
++#if 0
+     {esp32_camera_bf20a6_detect, esp32_camera_bf20a6_init},
+ #endif
+-#if CONFIG_SC101IOT_SUPPORT
++#if 0
+     {esp32_camera_sc101iot_detect, esp32_camera_sc101iot_init},
+ #endif
+-#if CONFIG_SC030IOT_SUPPORT
++#if 0
+     {esp32_camera_sc030iot_detect, esp32_camera_sc030iot_init},
+ #endif
+-#if CONFIG_SC031GS_SUPPORT
++#if 0
+     {esp32_camera_sc031gs_detect, esp32_camera_sc031gs_init},
+ #endif
+-#if CONFIG_MEGA_CCM_SUPPORT
++#if 0
+     {esp32_camera_mega_ccm_detect, esp32_camera_mega_ccm_init},
+ #endif
+-#if CONFIG_HM1055_SUPPORT
++#if 0
+     {esp32_camera_hm1055_detect, esp32_camera_hm1055_init},
+ #endif
+-#if CONFIG_HM0360_SUPPORT
++#if 0
+     {esp32_camera_hm0360_detect, esp32_camera_hm0360_init},
+ #endif
+ };
+@@ -367,6 +372,10 @@
+     }
+     s_state->sensor.init_status(&s_state->sensor);
+ 
++    if (pix_format == PIXFORMAT_RAW8) {
++        err = raw8_sensor_apply(&s_state->sensor);
++        if (err != ESP_OK) goto fail;
++    }
+     cam_start();
+ 
+     return ESP_OK;
+@@ -397,12 +406,13 @@
+     if (s_state == NULL) {
+         return NULL;
+     }
+-    camera_fb_t *fb = cam_take(FB_GET_TIMEOUT);
++    camera_fb_t *fb = cam_take(s_state->sensor.pixformat == PIXFORMAT_RAW8 ? pdMS_TO_TICKS(12000) : FB_GET_TIMEOUT);
+     //set the frame properties
+     if (fb) {
+         fb->width = resolution[s_state->sensor.status.framesize].width;
+         fb->height = resolution[s_state->sensor.status.framesize].height;
+         fb->format = s_state->sensor.pixformat;
++        if (fb->format == PIXFORMAT_RAW8) { fb->width = RAW8_WIDTH; fb->height = RAW8_HEIGHT; }
+     }
+     return fb;
+ }
+--- upstream/driver/cam_hal.c
++++ local/driver/cam_hal.c
+@@ -11,6 +11,10 @@
+ // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
++/* Modified by DiffuserCam-public. Added RAW8 capture control, geometry and receive diagnostics.
++ * Source: esp32-camera/driver/cam_hal.c
++ * Revision: f37e65608f709bd94846dee01d947f02ae07c0b0
++ */
+ 
+ #include <stdio.h>
+ #include <string.h>
+@@ -18,8 +22,10 @@
+ #include "esp_heap_caps.h"
+ #include "freertos/FreeRTOS.h"
+ #include "freertos/task.h"
+-#include "ll_cam.h"
+-#include "cam_hal.h"
++#include "include/ll_cam.h"
++#include "include/cam_hal.h"
++#include "include/raw8_port.h"
++volatile raw8_diag_t raw8_diag;
+ 
+ #if (ESP_IDF_VERSION_MAJOR == 3) && (ESP_IDF_VERSION_MINOR == 3)
+ #include "rom/ets_sys.h"
+@@ -41,7 +47,7 @@
+ #endif
+ #endif // ESP_IDF_VERSION_MAJOR
+ 
+-#if CONFIG_LOG_DEFAULT_LEVEL_NONE
++#if 1 /* Protocol-only output; errors are counters below. */
+ #define ESP_CAMERA_ETS_PRINTF(f, ...)
+ #else
+ #define ESP_CAMERA_ETS_PRINTF(f, ...) ets_printf(f, ##__VA_ARGS__)
+@@ -250,6 +256,7 @@
+ void IRAM_ATTR ll_cam_send_event(cam_obj_t *cam, cam_event_t cam_event, BaseType_t * HPTaskAwoken)
+ {
+     if (xQueueSendFromISR(cam->event_queue, (void *)&cam_event, HPTaskAwoken) != pdTRUE) {
++        raw8_diag.event_overflows++;
+         ll_cam_stop(cam);
+         cam->state = CAM_STATE_IDLE;
+ #if CAM_LOG_SPAM_EVERY_FRAME
+@@ -296,7 +303,7 @@
+                 if (cam_event == CAM_IN_SUC_EOF_EVENT) {
+                     if(!cam_obj->psram_mode){
+                         if (cam_obj->fb_size < (frame_buffer_event->len + pixels_per_dma)) {
+-                            ESP_CAMERA_ETS_PRINTF(DRAM_STR("cam_hal: FB-OVF\r\n"));
++                            raw8_diag.fb_overflows++;
+                             ll_cam_stop(cam_obj);
+                             continue;
+                         }
+@@ -374,7 +381,7 @@
+                         if (cam_obj->jpeg_mode) {
+                             if (!cam_obj->psram_mode) {
+                                 if (cam_obj->fb_size < (frame_buffer_event->len + pixels_per_dma)) {
+-                                    ESP_CAMERA_ETS_PRINTF(DRAM_STR("cam_hal: FB-OVF\r\n"));
++                                    raw8_diag.fb_overflows++;
+                                     cnt--;
+                                 } else {
+                                     frame_buffer_event->len += ll_cam_memcpy(cam_obj,
+@@ -423,11 +430,16 @@
+ #endif
+                             }
+                         } else if (!cam_obj->jpeg_mode) {
++                            raw8_diag.last_received_bytes = frame_buffer_event->len;
++                            raw8_diag.expected_bytes = cam_obj->fb_size;
++                            raw8_diag.last_dma_events = cnt;
+                             if (frame_buffer_event->len != cam_obj->fb_size) {
++                                raw8_diag.short_frames++;
+                                 cam_obj->frames[frame_pos].en = 1;
+                                 ESP_CAMERA_ETS_PRINTF(DRAM_STR("cam_hal: FB-SIZE: %u != %u\r\n"), frame_buffer_event->len, (unsigned) cam_obj->fb_size);
+                             }
+                         }
++                        if (!cam_obj->frames[frame_pos].en) raw8_diag.completed_frames++;
+                         //send frame
+                         if(!cam_obj->frames[frame_pos].en && xQueueSend(cam_obj->frame_buffer_queue, (void *)&frame_buffer_event, 0) != pdTRUE) {
+                             //pop frame buffer from the queue
+@@ -610,6 +622,7 @@
+     cam_obj->frame_cnt = config->fb_count;
+     cam_obj->width = resolution[frame_size].width;
+     cam_obj->height = resolution[frame_size].height;
++    if (config->pixel_format == PIXFORMAT_RAW8) { cam_obj->width = RAW8_WIDTH; cam_obj->height = RAW8_HEIGHT; }
+ 
+     if(cam_obj->jpeg_mode){
+         if (config->jpeg_buffer_size > 0) {
+@@ -849,3 +862,19 @@
+ {
+     return g_psram_dma_mode;
+ }
++
++void raw8_capture_start(void) {
++    cam_stop();
++    vTaskDelay(pdMS_TO_TICKS(20));
++    xQueueReset(cam_obj->event_queue);
++    xQueueReset(cam_obj->frame_buffer_queue);
++    for (unsigned i = 0; i < cam_obj->frame_cnt; ++i) {
++        cam_obj->frames[i].en = 1;
++        cam_obj->frames[i].fb.len = 0;
++    }
++    cam_obj->state = CAM_STATE_IDLE;
++    memset((void *)&raw8_diag, 0, sizeof(raw8_diag));
++    raw8_diag.dma_bytes_per_item = cam_obj->dma_bytes_per_item;
++    raw8_diag.dma_half_buffer_bytes = cam_obj->dma_half_buffer_size;
++    cam_start();
++}
+--- upstream/driver/sccb-ng.c
++++ local/driver/sccb-ng.c
+@@ -6,12 +6,18 @@
+  * SCCB (I2C like) driver with the new esp-idf I2C API.
+  *
+  */
++/* Modified by DiffuserCam-public. Counted SCCB read and write failures.
++ * Source: esp32-camera/driver/sccb-ng.c
++ * Revision: f37e65608f709bd94846dee01d947f02ae07c0b0
++ */
+ #include <stdbool.h>
+ #include <string.h>
+ #include <freertos/FreeRTOS.h>
+ #include <freertos/task.h>
+-#include "sccb.h"
+-#include "sensor.h"
++#include "include/sccb.h"
++#include "include/sensor.h"
++#include "include/raw8_port.h"
++volatile uint32_t raw8_sccb_read_errors, raw8_sccb_write_errors;
+ #include <stdio.h>
+ #include "sdkconfig.h"
+ #if defined(ARDUINO_ARCH_ESP32) && defined(CONFIG_ARDUHAL_ESP_LOG)
+@@ -228,7 +234,7 @@
+     i2c_master_dev_handle_t *dev_handle_ptr = get_handle_from_address(slv_addr);
+     if (dev_handle_ptr == NULL)
+     {
+-        return 0;
++        raw8_sccb_read_errors++; return 0;
+     }
+     i2c_master_dev_handle_t dev_handle = *dev_handle_ptr;
+ 
+@@ -256,7 +262,7 @@
+     {
+         ESP_LOGE(TAG, "SCCB_Read addr phase failed addr:0x%02x, reg:0x%02x, ret:%d",
+                  slv_addr, reg, ret);
+-        return 0;
++        raw8_sccb_read_errors++; return 0;
+     }
+ 
+     ret = i2c_master_receive(dev_handle, rx_buffer, sizeof(rx_buffer), TIMEOUT_MS);
+@@ -264,7 +270,7 @@
+     {
+         ESP_LOGE(TAG, "SCCB_Read data phase failed addr:0x%02x, reg:0x%02x, ret:%d",
+                  slv_addr, reg, ret);
+-        return 0;
++        raw8_sccb_read_errors++; return 0;
+     }
+ 
+     return rx_buffer[0];
+@@ -275,7 +281,7 @@
+     i2c_master_dev_handle_t *dev_handle_ptr = get_handle_from_address(slv_addr);
+     if (dev_handle_ptr == NULL)
+     {
+-        return -1;
++        raw8_sccb_write_errors++; return -1;
+     }
+     i2c_master_dev_handle_t dev_handle = *dev_handle_ptr;
+ 
+@@ -290,6 +296,7 @@
+         ESP_LOGE(TAG, "SCCB_Write Failed addr:0x%02x, reg:0x%02x, data:0x%02x, ret:%d", slv_addr, reg, data, ret);
+     }
+ 
++    if (ret != ESP_OK) raw8_sccb_write_errors++;
+     return ret == ESP_OK ? 0 : -1;
+ }
+ 
+--- upstream/driver/sensor.c
++++ local/driver/sensor.c
+@@ -1,5 +1,10 @@
++/* SPDX-License-Identifier: Apache-2.0 */
++/* Modified by DiffuserCam-public. Used the project-local sensor header.
++ * Source: esp32-camera/driver/sensor.c
++ * Revision: f37e65608f709bd94846dee01d947f02ae07c0b0
++ */
+ #include <stdio.h>
+-#include "sensor.h"
++#include "include/sensor.h"
+ 
+ const camera_sensor_info_t camera_sensor[CAMERA_MODEL_MAX] = {
+     // The sequence must be consistent with camera_model_t
+--- upstream/sensors/ov2640.c
++++ local/sensors/ov2640.c
+@@ -6,14 +6,18 @@
+  * OV2640 driver.
+  *
+  */
++/* Modified by DiffuserCam-public. Added RAW8 mode and guarded register bank changes.
++ * Source: esp32-camera/sensors/ov2640.c
++ * Revision: f37e65608f709bd94846dee01d947f02ae07c0b0
++ */
+ #include <stdint.h>
+ #include <stdlib.h>
+ #include <string.h>
+-#include "sccb.h"
+-#include "xclk.h"
+-#include "ov2640.h"
+-#include "ov2640_regs.h"
+-#include "ov2640_settings.h"
++#include "include/sccb.h"
++#include "include/xclk.h"
++#include "include/ov2640.h"
++#include "include/ov2640_regs.h"
++#include "include/ov2640_settings.h"
+ #include "freertos/FreeRTOS.h"
+ #include "freertos/task.h"
+ 
+@@ -29,8 +33,8 @@
+ {
+     int res = 0;
+     if (bank != reg_bank) {
+-        reg_bank = bank;
+         res = SCCB_Write(sensor->slv_addr, BANK_SEL, bank);
++        if (!res) reg_bank = bank;
+     }
+     return res;
+ }
+@@ -112,6 +116,9 @@
+     int ret = 0;
+     sensor->pixformat = pixformat;
+     switch (pixformat) {
++    case PIXFORMAT_RAW8:
++        /* Applied once, after all generic init setters, by raw8_sensor_apply. */
++        break;
+     case PIXFORMAT_RGB565:
+     case PIXFORMAT_RGB888:
+         WRITE_REGS_OR_RETURN(ov2640_settings_rgb565);
+--- upstream/target/esp32/ll_cam.c
++++ local/target/esp32/ll_cam.c
+@@ -11,6 +11,10 @@
+ // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
++/* Modified by DiffuserCam-public. Unpacked RAW8 samples and reported VSYNC events.
++ * Source: esp32-camera/target/esp32/ll_cam.c
++ * Revision: f37e65608f709bd94846dee01d947f02ae07c0b0
++ */
+ 
+ #include <stdio.h>
+ #include <string.h>
+@@ -30,9 +34,10 @@
+     }
+ }
+ #endif
+-#include "ll_cam.h"
+-#include "xclk.h"
+-#include "cam_hal.h"
++#include "include/ll_cam.h"
++#include "include/xclk.h"
++#include "include/cam_hal.h"
++#include "include/raw8_port.h"
+ 
+ #if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(4, 3, 0)
+ #include "esp_rom_gpio.h"
+@@ -218,6 +223,7 @@
+     // filter
+     ets_delay_us(1);
+     if (gpio_ll_get_level(&GPIO, cam->vsync_pin) == !cam->vsync_invert) {
++        raw8_on_vsync();
+         ll_cam_send_event(cam, CAM_VSYNC_EVENT, &HPTaskAwoken);
+         if (HPTaskAwoken == pdTRUE) {
+             portYIELD_FROM_ISR();
+@@ -501,7 +507,13 @@
+ 
+ esp_err_t ll_cam_set_sample_mode(cam_obj_t *cam, pixformat_t pix_format, uint32_t xclk_freq_hz, uint16_t sensor_pid)
+ {
+-    if (pix_format == PIXFORMAT_GRAYSCALE) {
++    if (pix_format == PIXFORMAT_RAW8 && sensor_pid == OV2640_PID) {
++        /* One valid RAW byte per padded 32-bit I2S word: keep every sample1. */
++        sampling_mode = SM_0A00_0B00;
++        dma_filter = ll_cam_dma_filter_jpeg; /* Byte unpacker only; jpeg_mode remains false. */
++        cam->in_bytes_per_pixel = 1;
++        cam->fb_bytes_per_pixel = 1;
++    } else if (pix_format == PIXFORMAT_GRAYSCALE) {
+         if (sensor_pid == OV3660_PID || sensor_pid == OV3640_PID || sensor_pid == OV5640_PID || sensor_pid == NT99141_PID || sensor_pid == SC031GS_PID || sensor_pid == BF20A6_PID || sensor_pid == GC0308_PID) {
+             if (xclk_freq_hz > 10000000) {
+                 sampling_mode = SM_0A00_0B00;
+--- upstream/target/xclk.c
++++ local/target/xclk.c
+@@ -1,10 +1,15 @@
++/* SPDX-License-Identifier: Apache-2.0 */
++/* Modified by DiffuserCam-public. Used project-local headers.
++ * Source: esp32-camera/target/xclk.c
++ * Revision: f37e65608f709bd94846dee01d947f02ae07c0b0
++ */
+ #include "driver/gpio.h"
+ #include "driver/ledc.h"
+ #include "esp_err.h"
+ #include "esp_log.h"
+ #include "esp_system.h"
+-#include "xclk.h"
+-#include "esp_camera.h"
++#include "include/xclk.h"
++#include "include/esp_camera.h"
+ 
+ #if defined(ARDUINO_ARCH_ESP32) && defined(CONFIG_ARDUHAL_ESP_LOG)
+ #include "esp32-hal-log.h"
