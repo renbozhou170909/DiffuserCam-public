@@ -7,25 +7,27 @@
 A piece of double-sided tape acts as a diffuser. It spreads light from a small bright dot into a textured pattern on the sensor. Record this pattern to measure the camera’s point spread function (PSF). Then display the letter E on the same screen and use the PSF to reconstruct it. **Between calibration and capture, change only the image on the screen. Keep the camera, mask and screen fixed.**
 
 <p align="center">
-  <img src="./images/setup.jpg" width="45%" alt="Camera on a stand facing a screen displaying the letter E in a darkened room">
-  <img src="./images/mount.jpg" width="25.3%" alt="Front of the camera and diffuser mount">
-  <img src="./images/camera.jpg" width="25.3%" alt="ESP32-CAM module with the lens removed and wiring attached">
+  <img src="./images/setup.jpg" width="42%" alt="Camera facing a screen displaying the letter E in a darkened room">
+  <img src="./images/mount.jpg" width="23.6%" alt="Camera on its mounting bracket">
+  <img src="./images/camera-board.png" width="30.3%" alt="Close-up of the ESP32-CAM, the tape over the OV2640 lens barrel and the power leads">
 </p>
 
 To reproduce the original experiment without building a camera, use [point frame 033 and scene frame 073](../data/09_Rect45/README.en.md) with the [MATLAB guide](../matlab/README.en.md#measured). Follow the steps below to collect your own data.
 
 ## 1. Assemble and align the camera
 
-![Exploded view of the rectangular aperture, tape diffuser, OV2640 sensor and ESP32-CAM board](./images/optical-stack-en.png)
+![Light from a point on the display passes through a rectangular aperture and a tape diffuser to the OV2640 sensor on the ESP32-CAM](./images/optical-path-en.svg)
+
+The diagram shows the aperture and diffuser separately for clarity. On the camera, the electrical tape sits directly on the diffuser.
 
 | Part | Assembly notes |
 |---|---|
-| ESP32-CAM with OV2640 | Use the classic AI Thinker pinout. Disconnect power before removing the lens. Leave the sensor and ribbon cable in place and avoid touching the sensor surface. |
-| Double-sided tape and rectangular aperture | Hold the tape in a separate mount. Place the aperture on the side of the diffuser facing the screen. Keep adhesive off the sensor. |
+| ESP32-CAM with OV2640 | Use the classic AI Thinker pinout. Disconnect power and remove the lens elements. Keep the barrel, sensor and ribbon cable in place. Avoid touching the sensor surface. |
+| Double-sided tape and rectangular aperture | Stretch one layer of clear double-sided tape across the barrel rim, clear of the sensor. Apply electrical tape to the side facing the screen, leaving a rectangular opening. |
 | Screen and stand | Face the screen toward the camera. Fix the distance and brightness, disable automatic dimming and reduce reflections. Prepare a small bright dot, the [E target](../matlab/assets/waller_simulation/groundtruth/e_target.png) and a full black screen. |
 | XIAO ESP32-S3, USB data cable and camera power supply | Use the XIAO as a USB-to-UART bridge. Power the camera separately according to its board specifications. Connect both boards to a common ground. |
 
-The drawing shows the order of the components. The Rect45 archive does not specify the aperture dimensions, tape thickness, layer spacing or object distance. Record these for your own rig, along with the tape type and the size of the dot on the screen. In a test exposure, look for a clearly textured pattern with no large saturated areas. Recalibrate if you move the aperture or replace the tape.
+The Rect45 archive does not specify the aperture dimensions, tape thickness, diffuser-to-sensor distance or object distance. Record these for your own rig, along with the tape type and the size of the dot on the screen. In a test exposure, look for a clearly textured pattern with no large saturated areas. Recalibrate if you move the aperture or replace the tape.
 
 ## 2. Wire the serial bridge and check the firmware
 

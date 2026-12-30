@@ -22,7 +22,7 @@ The contributors license their rights in the following materials under [Creative
 |---|---|
 | Documentation | Original prose, tables and diagrams in the Markdown files, excluding code examples and third-party material |
 | Camera data | The 193 project RAW8 captures, their anonymized JSON records, 34 measured PSF arrays in `data/`, the [indexes](index/), project data manifests and experimental records |
-| Photographs and target | The [setup](docs/images/setup.jpg), [mount](docs/images/mount.jpg) and [camera](docs/images/camera.jpg) photographs, and the [E chart](matlab/assets/waller_simulation/groundtruth/e_target.png) made for this project |
+| Photographs and target | The [setup](docs/images/setup.jpg), [mount](docs/images/mount.jpg) and [camera](docs/images/camera-board.png) photographs, and the [E chart](matlab/assets/waller_simulation/groundtruth/e_target.png) made for this project |
 | Results | The project's measurements, reconstructions, original graphics and tables under `examples/` and `docs/images/`, subject to the calibration distinction below |
 
 The license applies only where the contributors have rights to grant. Facts and individual readings that are free of applicable rights remain free to use. You may share or adapt covered content, including commercially. Credit the creator, retain relevant notices, link to the source and license where practicable, and indicate changes. A suitable credit for an unchanged measurement is

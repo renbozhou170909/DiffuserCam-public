@@ -4,7 +4,7 @@
 
 [硬件搭建](docs/hardware.md) · [MATLAB 复现](matlab/README.md) · [实测数据](docs/data.md) · [采集工具](tools/README.md) · [仿真示例](examples/simulation/README.md) · [实测示例](examples/rect45/README.md)
 
-拆下 **ESP32-CAM** 的镜头，在 OV2640 前装上矩形光阑和双面胶扩散片。屏幕上的字母 E 在传感器上变成一团亮斑。用点光源标定这套装置的点扩散函数（PSF）后，MATLAB 就能从一帧测量中恢复 E 的笔画。
+取出 **ESP32-CAM** 的镜片，在 OV2640 镜筒前端装上双面胶扩散片和矩形光阑。屏幕上的字母 E 在传感器上变成一团亮斑。用点光源标定这套装置的点扩散函数（PSF）后，MATLAB 就能从一帧测量中恢复 E 的笔画。
 
 [![Rect45 实验现场、原始 G1 测量与 MATLAB 重建的字母 E](docs/images/rect45.png)](examples/rect45/README.md)
 
@@ -46,13 +46,17 @@ disp(s.metrics)
 
 ## 搭建无透镜相机
 
-<p align="center">
-  <img src="docs/images/optical-stack.png" width="60%" alt="入射光依次经过矩形光阑、双面胶扩散片，抵达 OV2640 传感器">
-  <img src="docs/images/mount.jpg" width="18%" alt="相机的固定支架与扩散片">
-  <img src="docs/images/camera.jpg" width="18%" alt="ESP32-CAM 模组及接线">
-</p>
+![点光源标定光路。显示屏亮点发出的光经过矩形光阑和双面胶扩散片，到达 ESP32-CAM 上的 OV2640 传感器](docs/images/optical-path.svg)
 
-矩形光阑限制通光区域，双面胶作为扩散片，让不同物点在传感器上留下可区分的纹理。**标定后保持扩散片和传感器的相对位置不变。** 重新贴胶、移动光阑或改变物距后，应重新采集点源来核对 PSF。
+1. 取出 OV2640 镜片，保留镜筒。在筒口贴一层透明双面胶，用电工胶带在朝向屏幕的一面围出矩形开口。
+2. 在屏幕中心显示一个小亮点，采集点扩散函数（PSF）。检查光斑纹理是否清晰、亮部是否饱和。
+3. **固定相机、扩散片和屏幕。** 切换到字母 E，采集场景帧。移动光阑、更换胶带或改变物距后需重新标定。
+
+<p align="center">
+  <img src="docs/images/setup.jpg" width="42%" alt="暗环境中相机正对显示字母 E 的屏幕">
+  <img src="docs/images/mount.jpg" width="23.6%" alt="固定在支架上的相机">
+  <img src="docs/images/camera-board.png" width="30.3%" alt="ESP32-CAM 特写，可见 OV2640 镜筒前端的双面胶扩散片和供电接线">
+</p>
 
 [硬件搭建教程](docs/hardware.md)涵盖材料、装配、串口连接、固件检查和点源采集。已有硬件可直接查阅[相机固件](docs/firmware.md)与[采集命令](tools/README.md)。
 

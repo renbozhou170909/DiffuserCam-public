@@ -22,7 +22,7 @@
 |---|---|
 | 文档 | Markdown 中的原创正文、表格和示意图。代码示例与第三方材料另按各自许可使用 |
 | 相机数据 | `data/` 中的 193 帧自采 RAW8、配套匿名化 JSON 和 34 份实测 PSF 数组，以及[索引](index/)、项目数据清单和实验记录 |
-| 照片与靶图 | 项目拍摄的[装置全景](docs/images/setup.jpg)、[支架](docs/images/mount.jpg)、[相机](docs/images/camera.jpg)及自行制作的 [E 靶图](matlab/assets/waller_simulation/groundtruth/e_target.png) |
+| 照片与靶图 | 项目拍摄的[装置全景](docs/images/setup.jpg)、[支架](docs/images/mount.jpg)、[相机](docs/images/camera-board.png)及自行制作的 [E 靶图](matlab/assets/waller_simulation/groundtruth/e_target.png) |
 | 实验结果 | `examples/` 和 `docs/images/` 中本项目制作的测量图、重建图、图示与表格。仿真标定的边界见下节 |
 
 许可仅涉及贡献者有权授予的权利，不给本来就可自由使用的事实和单个测量值增加限制。可分享、改编和商用受许可内容。复用时请标明创作者，保留相关声明，在可行时提供来源与许可链接，并说明所作修改。以下示例适用于未经修改的测量帧。

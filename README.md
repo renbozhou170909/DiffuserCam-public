@@ -48,15 +48,17 @@ disp(s.metrics)
 
 ## Build the camera
 
-<p align="center">
-  <img src="docs/images/optical-stack-en.png" width="60%" alt="Light passes through a rectangular aperture and a tape diffuser before reaching the OV2640 sensor">
-  <img src="docs/images/mount.jpg" width="18%" alt="Camera mount holding the diffuser in front of the sensor">
-  <img src="docs/images/camera.jpg" width="18%" alt="ESP32-CAM module and wiring">
-</p>
+![Light from a point on the display passes through a rectangular aperture and a tape diffuser to the OV2640 sensor on the ESP32-CAM](docs/images/optical-path-en.svg)
 
-1. Remove the lens from the OV2640 module. Mount the tape in front of the sensor with the rectangular aperture facing the screen. Keep adhesive off the sensor surface.
-2. Display a small bright point at the center of the screen and capture its PSF. Check that the pattern has visible texture and that the highlights are not saturated.
-3. **Keep the screen, diffuser and sensor fixed.** Switch the screen to the E and capture a second frame. If you move the aperture, replace the tape or change the object distance, repeat the calibration.
+1. Remove the OV2640 lens elements and keep the barrel. Stretch one layer of clear double-sided tape across the rim. Use electrical tape on the screen-facing side to leave a rectangular opening.
+2. Display a small bright dot at the center of the screen and capture its PSF. Check that the pattern has visible texture and that the highlights are not saturated.
+3. **Keep the camera, diffuser and screen fixed.** Switch the display to the letter E and capture a second frame. Repeat the calibration if you move the aperture, replace the tape or change the object distance.
+
+<p align="center">
+  <img src="docs/images/setup.jpg" width="42%" alt="Camera facing a screen displaying the letter E in a darkened room">
+  <img src="docs/images/mount.jpg" width="23.6%" alt="Camera on its mounting bracket">
+  <img src="docs/images/camera-board.png" width="30.3%" alt="Close-up of the ESP32-CAM, the tape over the OV2640 lens barrel and the power leads">
+</p>
 
 The [hardware guide](docs/hardware.en.md) covers the parts, wiring, calibration and capture steps, including how to reconstruct your own data in MATLAB. See the [camera firmware notes](docs/firmware.en.md) for the board configuration and the [capture tool reference](tools/README.en.md) for command examples.
 
