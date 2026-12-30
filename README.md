@@ -4,9 +4,15 @@
 
 [Hardware](docs/hardware.en.md) · [MATLAB](matlab/README.en.md) · [Data](docs/data.en.md) · [Capture](tools/README.en.md) · [Simulation](examples/simulation/README.en.md) · [Measured E](examples/rect45/README.en.md)
 
-We replaced the lens on an **ESP32-CAM** with a rectangular aperture and a piece of double-sided tape. The tape scatters light from the letter E into the broad patch in the middle panel. After a single calibration with a point source, MATLAB can recover the strokes of the E from one exposure.
+When I first came across [Waller Lab’s DiffuserCam](https://waller-lab.github.io/DiffuserCam/), I was fascinated by the idea of taking a picture without a lens. As an undergraduate, I had no darkroom, no access to a precision optical bench, and no budget for a ready-made kit.
+
+So I set out to build my first lensless camera with an **ESP32-CAM** module that cost a few tens of yuan and a small piece of ordinary double-sided tape.
+
+I’ve shared [the code I wrote](matlab/README.en.md), [the raw frames I captured](docs/data.en.md), and [what I learned building the camera](docs/hardware.en.md). If you’re a student who’s curious about computational imaging but unsure where to start, I’ve been there. I hope this project makes your first step a little easier.
 
 [![A screen displaying the letter E, the diffuse pattern recorded by the OV2640 sensor, and the E reconstructed in MATLAB](docs/images/rect45-en.png)](examples/rect45/README.en.md)
+
+I removed the lens elements from the OV2640 and fitted the barrel with a tape diffuser and a rectangular aperture. When I pointed the camera at the letter E, the sensor recorded the patch of light in the middle panel. After calibrating the camera with a point source, I used MATLAB to recover the strokes on the right from that single exposure.
 
 ## Recover the E from two frames
 

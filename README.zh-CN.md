@@ -4,9 +4,15 @@
 
 [硬件搭建](docs/hardware.md) · [MATLAB 复现](matlab/README.md) · [实测数据](docs/data.md) · [采集工具](tools/README.md) · [仿真示例](examples/simulation/README.md) · [实测示例](examples/rect45/README.md)
 
-取出 **ESP32-CAM** 的镜片，在 OV2640 镜筒前端装上双面胶扩散片和矩形光阑。屏幕上的字母 E 在传感器上变成一团亮斑。用点光源标定这套装置的点扩散函数（PSF）后，MATLAB 就能从一帧测量中恢复 E 的笔画。
+最初接触无透镜成像时，我被 [DiffuserCam](https://waller-lab.github.io/DiffuserCam/) 的工作深深吸引。然而，作为一名本科生，我没有暗室、精密光学平台，也缺少购买现有实验套件的预算。
+
+于是，我开始尝试用一块几十元的 **ESP32-CAM** 和一片随处可见的双面胶，搭建自己的第一台无透镜相机。
+
+如今，我将这个过程中积累的[代码](matlab/README.md)、[实测数据](docs/data.md)和[实验经验](docs/hardware.md)全部开源。希望下一位和当初的我一样，对计算成像充满好奇却无从下手的同学，能够更容易地迈出第一步。
 
 [![Rect45 实验现场、原始 G1 测量与 MATLAB 重建的字母 E](docs/images/rect45.png)](examples/rect45/README.md)
+
+我取出 OV2640 的镜片，在镜筒前端装上双面胶扩散片和矩形光阑。相机对准屏幕上的字母 E 时，传感器只记录了中间那团光斑。用点光源标定相机的点扩散函数（PSF）后，我用 MATLAB 从这一帧测量中恢复了 E 的笔画，结果见右图。
 
 ## 用两帧 RAW8 重建 E
 
